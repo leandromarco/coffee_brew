@@ -49,6 +49,17 @@ owner's ear and eye.
   place, separate from the screens, the sound, Bluetooth and the camera" (principle VII) is checked
   by the compiler, not by discipline. A camera source later is one more implementation of the same
   weight-source interface.
+- **The application identifier** (decided with the owner on 2026-12-21): `app.idiccoffeebrew`,
+  which is also the code's namespace. The debug build adds `.debug`, so it lives on the phone
+  beside the published app.
+  - "IDIC" is "infinite diversity in infinite combinations", from Star Trek: the owner's choice.
+  - It cannot change after the first publication, and changing it before then erases what the
+    test phone holds.
+  - On that day the domain `idiccoffeebrew.app` was not registered, and Google Play had no app
+    with this identifier. Registering the domain is optional and is the owner's purchase.
+  - "IDIC" stays inside the identifier. Before it goes into the public name, the icon or the
+    store's text, its trade mark is checked: no registration was found, but the search was not
+    made in a trade mark office's own database.
 - **Wiring**: one hand-written `AppContainer`. No annotation processors, which keeps the build light
   on any computer (R4).
 - **To prove** (P7 in R23): that the Android app consumes the JVM target of `shared` under the
@@ -454,8 +465,8 @@ device name, which often carries part of the address.
   approving each screen (FR-063).
 - Confirming the model of the Black Mirror.
 - Buying the NBR 17060 text before publication (R21), and, if wanted, a Bookoo scale.
-- The app's final name and its application identifier, before the first publication. The identifier
-  cannot change afterwards.
+- The app's final name, before the first publication. The application identifier is decided (R2),
+  and registering its domain is the owner's choice.
 - A native English speaker for the phrases and the voice.
 - A person who uses a screen reader every day (SC-011), and someone who owns a scale of each other
   brand, to confirm it.

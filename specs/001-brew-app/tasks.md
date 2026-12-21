@@ -28,19 +28,19 @@ first. Each phase delivers something that works on its own.
 
 ## Path conventions
 
-The code's working namespace is `app.coffeebrew`. The application identifier is the owner's choice before
-publication (R24) and need not match it.
+The code's namespace and the application identifier are both `app.idiccoffeebrew`, chosen by the owner on
+2026-12-21 (R2). The debug build adds `.debug`.
 
-- `shared/…/` is `shared/src/commonMain/kotlin/app/coffeebrew/`.
-- `androidApp/…/` is `androidApp/src/main/kotlin/app/coffeebrew/`.
-- `test/…/` is `androidApp/src/test/kotlin/app/coffeebrew/`: screen and unit tests, on the computer.
-- `androidTest/…/` is `androidApp/src/androidTest/kotlin/app/coffeebrew/`: tests that run on the phone.
-- `debug/…/` is `androidApp/src/debug/kotlin/app/coffeebrew/`: pages that exist only in the debug build.
-- `db/` is `shared/src/commonMain/sqldelight/app/coffeebrew/db/`.
+- `shared/…/` is `shared/src/commonMain/kotlin/app/idiccoffeebrew/`.
+- `androidApp/…/` is `androidApp/src/main/kotlin/app/idiccoffeebrew/`.
+- `test/…/` is `androidApp/src/test/kotlin/app/idiccoffeebrew/`: screen and unit tests, on the computer.
+- `androidTest/…/` is `androidApp/src/androidTest/kotlin/app/idiccoffeebrew/`: tests that run on the phone.
+- `debug/…/` is `androidApp/src/debug/kotlin/app/idiccoffeebrew/`: pages that exist only in the debug build.
+- `db/` is `shared/src/commonMain/sqldelight/app/idiccoffeebrew/db/`.
 - `res/` is `androidApp/src/main/res/`.
 - `packets/` is `shared/src/commonTest/resources/packets/`.
 - **"With tests"** means the file that mirrors the code: the same folders under
-  `shared/src/commonTest/kotlin/app/coffeebrew/` or under `test/…/`, and the same file name ending in
+  `shared/src/commonTest/kotlin/app/idiccoffeebrew/` or under `test/…/`, and the same file name ending in
   `Test`. A test with a name of its own is written out.
 
 ## Rules for every task
@@ -88,9 +88,10 @@ one who uses them, so they follow the frame of T006.
   `gradle.properties` with the modest settings of R4, `gradle/libs.versions.toml` pinning the newest
   versions of R3 that build together, the Gradle wrapper, `.gitignore`, `shared/build.gradle.kts` (Kotlin
   Multiplatform, `jvm()` only) and `androidApp/build.gradle.kts` (minimum API 31, built for API 37,
-  namespace `app.coffeebrew`), with one trivial test in each module. Start the list of the libraries that
-  ship with the app, each with its licence and its source, in `docs/licences.md`: a task that adds a library
-  adds its line, and `test/…/LicencesListTest.kt` fails when one is missing (R22).
+  namespace and application identifier `app.idiccoffeebrew`, with `.debug` added in the debug build, as R2),
+  with one trivial test in each module. Start the list of the libraries that ship with the app, each with
+  its licence and its source, in `docs/licences.md`: a task that adds a library adds its line, and
+  `test/…/LicencesListTest.kt` fails when one is missing (R22).
 - [ ] T004 Run proof P7: build both modules and run their tests on the build machine, and add a Robolectric
   and Roborazzi smoke test in `test/…/SmokeScreenTest.kt`. Record in `specs/001-brew-app/proofs.md` the
   times, the peak memory, the API level Robolectric simulates and whether the app consumes the JVM target of
@@ -108,8 +109,8 @@ one who uses them, so they follow the frame of T006.
   `tools/packets/tests/`: the format of scale-driver.md "Recorded packets", with no address and no device
   name. `check.py` also prints, for each recording, the bytes that never change from packet to packet, where
   a serial number would be, so the person who reads a recording reads that summary and not the hexadecimal.
-  Add `shared/src/commonTest/kotlin/app/coffeebrew/scales/RecordingsCheckTest.kt`, which refuses any file
-  under `packets/` that carries an address pattern.
+  Add `shared/src/commonTest/kotlin/app/idiccoffeebrew/scales/RecordingsCheckTest.kt`, which refuses any
+  file under `packets/` that carries an address pattern.
 - [ ] T008 Build the packet recorder in `debug/…/proofs/RecorderScreen.kt`: search, connect with Kable,
   listen to every notifying characteristic, count packets per second, send the write sequences each family
   needs to start talking, and save a recording already without the address and the device name. Start
@@ -482,9 +483,9 @@ the alert and the final weight.
   reaction time, from 0 to 3 s in steps of 0.1, and the vibration (FR-016). With tests, including story 2,
   scenario 5.
 - [ ] T078 [US2] Check the alert's timing in
-  `shared/src/commonTest/kotlin/app/coffeebrew/core/alert/AlertTimingTest.kt`: for every kind of generated
-  pour, and every driver of the catalog at its own packet rate, the alert comes within 0.2 s of the computed
-  moment (SC-007).
+  `shared/src/commonTest/kotlin/app/idiccoffeebrew/core/alert/AlertTimingTest.kt`: for every kind of
+  generated pour, and every driver of the catalog at its own packet rate, the alert comes within 0.2 s of
+  the computed moment (SC-007).
 - [ ] T079 [US2] Measure on the phone, in `androidTest/…/DelayToAlertTest.kt`, with the simulated scale:
   from a weight arriving to the alert starting to play, at most 0.1 s in 95% of cases (SC-006).
 - [ ] T080 [US2] Run the accessibility reviewer on this story's screens, under
@@ -848,9 +849,11 @@ licences and the publication.
 - [ ] T144 🔒 Run the whole of `specs/001-brew-app/quickstart.md`, scenario 11 included, close the count of
   SC-009 begun in T112, and write `README.md`: what the app is, how to build it, how to test a scale of
   another brand and how to add a language.
-- [ ] T145 🔒 Take the app's final name and its application identifier from the owner, and set them in
-  `androidApp/build.gradle.kts` and in the texts (R24). The identifier cannot change after the first
-  publication.
+- [ ] T145 🔒 Take the app's final name from the owner and set it in the texts,
+  `androidApp/src/main/res/values/strings.xml` and its Portuguese pair (R24). Confirm with the owner that
+  the application identifier in `androidApp/build.gradle.kts` stays `app.idiccoffeebrew`, since it cannot
+  change after the first publication, that "IDIC" appears nowhere the public sees unless its trade mark was
+  checked, and whether the domain is to be registered (R2).
 - [ ] T146 🔒 Prepare the release build, with the signing key kept outside the repository, and write its
   steps in `docs/building.md`. Publish only after T139 and with the owner's yes, where the owner chooses.
 
@@ -930,5 +933,7 @@ for every task" says.
 
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
 - A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
-- **Open with the owner, from `/speckit-analyze` on 2026-12-21.** Each is decided before the task named:
-  - The application identifier, since changing it later erases what is on the phone: before T006.
+- **Decided with the owner after `/speckit-analyze`, on 2026-12-21**, and recorded in the spec's
+  clarifications and in research R2, R10, R26 and R27: taring at "Start" and espresso, with constitution
+  1.1.1; trouble spoken in sensor mode; the list of permissions; where names are found; and the application
+  identifier. Nothing from that analysis is left open.
