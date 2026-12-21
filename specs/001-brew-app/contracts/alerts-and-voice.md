@@ -146,7 +146,7 @@ Rules for the clips, checked by the script that builds the pack:
 - A number more than 0.5 s late is dropped; a correction is said once per pour.
 - A pour too fast for both phrases gets only `Stop`.
 - Switching the mode mid-brew: the next alert uses the new mode.
-- Every phrase key exists in every pack, in both languages.
+- Every phrase key exists in every pack, in every language.
 - Results: 18.3 g uses `GramsTenths`; 18.0 g and 260.5 g use `Grams`. The target and the spoken
   numbers never use `GramsTenths`.
 - A missing pack: the phone's voice is used and the notice comes before the brew.

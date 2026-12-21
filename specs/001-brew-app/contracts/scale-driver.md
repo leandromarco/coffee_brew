@@ -129,7 +129,8 @@ A plain text file, one packet per line.
   The name often carries part of the address.
 - A check in the repository's tests refuses any recording that contains an address pattern.
 - Each new recording is read by a person before it is committed, because a protocol may carry a
-  serial number inside a packet.
+  serial number inside a packet. The check tool lists the bytes that never change from packet to
+  packet, where such a number would be, so that reading does not mean reading hexadecimal.
 
 ## Required tests
 

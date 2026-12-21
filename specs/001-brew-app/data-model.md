@@ -113,14 +113,17 @@ Derived, never stored: average flow, highest flow and when it happened, for the 
 
 At most one. It exists so a brew survives the app being closed (R15).
 
-- `brewId`, the three snapshots and the alert mode.
-- `stepIndex` and the engine's phase.
+- `brewId`
+- `methodSnapshot`, `recipeSnapshot`, `vesselSnapshot` and `alertMode`, as in Brew.
+- `stepIndex` and `phase`: where the engine was.
 - `tareOffsetMg`: what the app itself is subtracting, when the scale cannot tare.
-- `startedAt` and the elapsed time at the last write, so the time carries on.
+- `startedAt` and `elapsedMs`, the elapsed time at the last write, so the time carries on.
+- `samples`: the measurements up to the last write, so the graph keeps them.
 - `updatedAt`
 
-Written at every change of step or phase. Removed when the brew ends. If it is found on opening, the
-app offers to continue or to end the brew; ending it saves the brew as interrupted.
+Written at every change of step or phase. What was measured between the last write and the close is
+lost, and the graph shows that gap as it is. Removed when the brew ends. If it is found on opening,
+the app offers to continue or to end the brew; ending it saves the brew as interrupted.
 
 ## KnownScale
 
@@ -142,20 +145,21 @@ Not stored: it is a list in the code, one entry per protocol family
 - `key`, `brand`, `family`
 - `status`: `TESTED` or `EXPERIMENTAL` (FR-002). It changes only with a recorded real-scale test.
 - `capabilities`: what the scale accepts doing on command, and what it reports.
-- `scaleDelayMs`: the scale's own delay, measured in proof P1.
+- `scaleDelayMs`: the scale's own delay, measured in proof P2.
 - `source`: where the protocol came from.
 
 ## Settings
 
 One set, in DataStore. Each has a default.
 
-- `language`: `SYSTEM` (default), `EN` or `PT_BR`.
+- `language`: `SYSTEM` (default) or the tag of one of the app's languages, such as `en` or `pt-BR`. The
+  languages offered come from the app's resources, never from a list in the code (principle VIII).
 - `theme`: `SYSTEM` (default), `DARK` or `LIGHT`.
 - `textScalePercent`: 100 (default) to 300.
 - `fullBrightness`: follows the theme by default (on in dark, off in light), or fixed on or off;
   `brightnessPercent`: the intensity.
 - `alertMode`: `SPOKEN` (default) or `SENSOR`. Remembered between brews (FR-022).
-- `voice`: one choice per language: a voice pack or the phone's voice.
+- `voice`: one choice per language tag: a voice pack or the phone's voice.
 - `speakFlow`: `OFF` (default), `ONCE` or `REPEAT`, with `speakFlowEveryMs`.
 - `spokenNumbers`: `OFF` (default), `WEIGHT`, `TIME` or `BOTH`, with `everyGrams` (10) and
   `everySeconds` (10).

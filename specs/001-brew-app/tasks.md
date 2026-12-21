@@ -50,11 +50,14 @@ publication (R24) and need not match it.
 - Tests run without network, without a scale and with the simulated clock, and always give the same result.
   Building and testing happen on the build machine of R4, never on the older computer.
 - **Every new or changed screen is tested in its own task, not at the end**, with the screen checks of T034:
-  everything under "Required tests, for every screen" in [screens.md](contracts/screens.md), in both
-  languages and both themes. A screenshot is recorded again only on purpose, and the change is shown to the
+  everything under "Required tests, for every screen" in [screens.md](contracts/screens.md), in every
+  language and both themes. A screenshot is recorded again only on purpose, and the change is shown to the
   owner.
 - Every text is in `res/values/strings.xml` and `res/values-pt-rBR/strings.xml`, written natively in each
   language, never in code. Every spoken phrase is in both lists of `tools/voice/phrases/`.
+- A new screen brings its entry with it, on "Home" or in "Settings", as the map of
+  [screens.md](contracts/screens.md) says. Every list is also tested empty, with what to do and the button
+  for it.
 - A "starting point" number of the contracts is a named constant in `shared/…/core/Tuning.kt`, never a
   number in the middle of the code.
 - A real screen reader runs only on the phone. Never Orca, or any other, on the desktop.
@@ -71,7 +74,8 @@ publication (R24) and need not match it.
 ## Phase 1: Setup and proofs on the real phone
 
 **Purpose**: the tools, an empty project that builds, and the answers that can change the plan (R23, P1 to
-P7). The proof pages are plain, and they live only in the debug build.
+P7). The proof pages live only in the debug build. They come before the visual system, but the owner is the
+one who uses them, so they follow the frame of T006.
 
 - [ ] T001 🔒 On the build machine of R4, write its exact model, its system and what is already installed in
   `docs/building.md`. Then install what is missing, after the owner's yes (R24): a full JDK 21 and Android's
@@ -84,7 +88,9 @@ P7). The proof pages are plain, and they live only in the debug build.
   `gradle.properties` with the modest settings of R4, `gradle/libs.versions.toml` pinning the newest
   versions of R3 that build together, the Gradle wrapper, `.gitignore`, `shared/build.gradle.kts` (Kotlin
   Multiplatform, `jvm()` only) and `androidApp/build.gradle.kts` (minimum API 31, built for API 37,
-  namespace `app.coffeebrew`), with one trivial test in each module.
+  namespace `app.coffeebrew`), with one trivial test in each module. Start the list of the libraries that
+  ship with the app, each with its licence and its source, in `docs/licences.md`: a task that adds a library
+  adds its line, and `test/…/LicencesListTest.kt` fails when one is missing (R22).
 - [ ] T004 Run proof P7: build both modules and run their tests on the build machine, and add a Robolectric
   and Roborazzi smoke test in `test/…/SmokeScreenTest.kt`. Record in `specs/001-brew-app/proofs.md` the
   times, the peak memory, the API level Robolectric simulates and whether the app consumes the JVM target of
@@ -92,12 +98,18 @@ P7). The proof pages are plain, and they live only in the debug build.
 - [ ] T005 [P] Copy the commands of quickstart.md into the "Commands" section of `CLAUDE.md`, and complete
   `docs/building.md` so that anyone can build and test from the repository alone (principle VIII).
 - [ ] T006 Create the debug-only shell for the proofs: `androidApp/src/debug/AndroidManifest.xml` and
-  `debug/…/proofs/ProofsActivity.kt`, a plain list that opens each proof page. Declare `BLUETOOTH_SCAN`,
-  never used for location, and `BLUETOOTH_CONNECT` in `androidApp/src/main/AndroidManifest.xml` (R5).
+  `debug/…/proofs/ProofsActivity.kt`, a list that opens each proof page, and `debug/…/proofs/ProofFrame.kt`,
+  the frame every proof page uses: text that follows the phone's size, a dark background, one column,
+  buttons with text and at least 64 high, and every text in English and in Portuguese, in
+  `androidApp/src/debug/res/values/strings.xml` and `androidApp/src/debug/res/values-pt-rBR/strings.xml`
+  (principle I). Declare `BLUETOOTH_SCAN`, never used for location, and `BLUETOOTH_CONNECT` in
+  `androidApp/src/main/AndroidManifest.xml` (R5).
 - [ ] T007 [P] Write the packet tools `tools/packets/scrub.py` and `tools/packets/check.py`, with tests in
   `tools/packets/tests/`: the format of scale-driver.md "Recorded packets", with no address and no device
-  name. Add `shared/src/commonTest/kotlin/app/coffeebrew/scales/RecordingsCheckTest.kt`, which refuses any
-  file under `packets/` that carries an address pattern.
+  name. `check.py` also prints, for each recording, the bytes that never change from packet to packet, where
+  a serial number would be, so the person who reads a recording reads that summary and not the hexadecimal.
+  Add `shared/src/commonTest/kotlin/app/coffeebrew/scales/RecordingsCheckTest.kt`, which refuses any file
+  under `packets/` that carries an address pattern.
 - [ ] T008 Build the packet recorder in `debug/…/proofs/RecorderScreen.kt`: search, connect with Kable,
   listen to every notifying characteristic, count packets per second, send the write sequences each family
   needs to start talking, and save a recording already without the address and the device name. Start
@@ -105,16 +117,21 @@ P7). The proof pages are plain, and they live only in the debug build.
 - [ ] T009 🔒 Run proof P1 with the owner's Lunar 2021, Pearl 2021 and Black Mirror, with USB debugging
   turned on by the owner (R24): weight, timer, tare, the scale's own buttons, battery, a dropped connection
   and the pours of stories 1 to 4. Note the packets per second, whether a scale goes silent while stable,
-  the 0.01 g mode and the Black Mirror's exact model. A person reads each file before it goes to
-  `packets/<family>/`. Result in `specs/001-brew-app/proofs.md`.
+  the 0.01 g mode and the Black Mirror's exact model. Record also what the app receives when the Lunar
+  tares, and starts its timer, by itself, as the owner reports it does for espresso (R10). The owner reads
+  the summary that `check.py` gives of each file before it goes to `packets/<family>/`. Result in
+  `specs/001-brew-app/proofs.md`.
 - [ ] T010 Build the delay meter in `debug/…/proofs/DelayMeterScreen.kt` and the sound probe in
   `debug/…/proofs/SoundProbe.kt`, which plays through `AudioTrack` in low-latency mode and through
   `SoundPool`: from a packet arriving to the frame shown and to the sound leaving, by the system's own
   timestamps and, only with the owner's yes for the microphone in the debug build, by a click heard back.
+  With the same yes, it measures the scale's own delay: the microphone hears an object land on the scale,
+  and the meter compares that moment with the first packet that shows the weight changing.
 - [ ] T011 🔒 Run proof P2 with the speaker, wired earphones and Bluetooth earphones. Record in
   `specs/001-brew-app/proofs.md` the scale's delay for each family and the sound's delay for each output,
   which become the defaults of data-model.md → `ScaleProfile.scaleDelayMs` and `Settings.soundDelayMs`, and
-  whether R9 and R12 stand.
+  whether R9 and R12 stand. Without the microphone, the scale's delay stays a starting point, and the
+  reaction time absorbs the difference.
 - [ ] T012 🔒 Run proof P3 with `debug/…/proofs/BrightnessProofScreen.kt`: full brightness with the screen
   kept on, the previous brightness back on leaving, and what battery saver does. The owner looks at it in a
   dark and in a light page. Result in `specs/001-brew-app/proofs.md` (R17).
@@ -134,8 +151,8 @@ P7). The proof pages are plain, and they live only in the debug build.
   page that beeps every few seconds: with another app open and with the screen locked, the sound carries on
   and the notice shows. Result in `specs/001-brew-app/proofs.md` (R15).
 - [ ] T017 Write each proof's result under R23 in `specs/001-brew-app/research.md`, from the measurements in
-  `specs/001-brew-app/proofs.md`, and adjust R2, R4, R6, R8 to R10 and R12 to R15 and the contracts they
-  touch. Take to the owner any decision that changed.
+  `specs/001-brew-app/proofs.md`, and adjust R2, R4, R6, R8 to R10, R12 to R15 and R17, and the contracts
+  they touch. Take to the owner any decision that changed.
 
 **Checkpoint**: every proof has a written result, or is marked as waiting for a scale, a person or a tool.
 One that waits holds back only the tasks that depend on it: see "Dependencies".
@@ -154,7 +171,8 @@ the screen checks, and the sound with its voice packs.
   tests and the simulated scale; and `shared/…/core/Tuning.kt`, the one place for the "starting point"
   numbers. With tests.
 - [ ] T019 [P] Write numbers for the eye in `shared/…/core/speech/NumberFormat.kt`: the decimals as sent,
-  the decimal mark of the language, the minus sign and the unit (FR-007, FR-031). With tests for both marks,
+  the minus sign, and the decimal mark and the unit that the app's texts give for the language in use, so
+  the code never chooses by a language's name (FR-007, FR-031; principle VIII). With tests for both marks,
   negative weights and scales of 0.1 g and 0.01 g.
 - [ ] T020 [P] Define the phrase keys in `shared/…/core/speech/PhraseKey.kt`, every one under "Phrases" and
   "Sounds of sensor mode" in alerts-and-voice.md, and the rule for the ear in
@@ -190,7 +208,7 @@ the screen checks, and the sound with its voice packs.
   `Settings.speakFlowEveryMs`, `Settings.spokenNumbers`, `Settings.everyGrams`, `Settings.everySeconds`,
   `Settings.reactionTimeMs`, `Settings.soundDelayMs`, `Settings.vibration`, `Settings.historyEnabled`,
   `Settings.showExperimentalScales`, `Settings.lastScaleId`, `Settings.lastRecipeId`). With tests of every
-  default and every limit.
+  default and every limit, and of a language the app does not have, which falls back to the phone's.
 - [ ] T028 Set up the database (R16): SQLDelight in `shared/build.gradle.kts`, `shared/…/data/Database.kt`,
   an in-memory database for tests, and the helpers for identifiers, `deletedAt`, "Undo" and the removal
   after 30 days in `shared/…/data/SoftDelete.kt`, as data-model.md "Conventions". The first table is
@@ -210,20 +228,25 @@ the screen checks, and the sound with its voice packs.
   in `docs/licences.md` (R17).
 - [ ] T032 Build the single visual system in `androidApp/…/ui/theme/`: `Tokens.kt`, `Color.kt`, `Type.kt`
   and `Theme.kt`, from the starting tokens of screens.md, with both themes following the phone or fixed in
-  the app (FR-059), the app's own text size on top of the phone's (FR-058), and no motion when the phone
-  asks for less. `test/…/ui/theme/ContrastTest.kt` requires 7:1 for every text token and, in the dark theme,
-  text lighter than its background. `test/…/ui/theme/TokenGuardTest.kt` fails when a colour, size or spacing
-  is written outside `ui/theme`.
-- [ ] T033 Set up the two languages (R18): `res/values/strings.xml`, `res/values-pt-rBR/strings.xml`,
+  the app (FR-059), the app's own text size on top of the phone's (FR-058), a focus outline, thick and in
+  the text colour, on every control that can take focus (principle III), and no motion when the phone asks
+  for less. `test/…/ui/theme/ContrastTest.kt` requires 7:1 for every text token and, in the dark theme, text
+  lighter than its background. `test/…/ui/theme/TokenGuardTest.kt` fails when a colour, size or spacing is
+  written outside `ui/theme`.
+- [ ] T033 Set up the languages (R18): `res/values/strings.xml`, `res/values-pt-rBR/strings.xml`,
   `res/xml/locales_config.xml` and `androidApp/…/platform/AppLanguage.kt`, which follows the phone or fixes
-  the other language (FR-029, FR-030, FR-031). `test/…/StringsParityTest.kt` fails when a text is missing in
-  either language or written in code.
-- [ ] T034 Write the screen checks in `test/…/testing/ScreenChecks.kt`. For any screen, in both languages
-  and both themes, they check: names, roles, states and reading order through the semantics tree, which
-  stands for the screen reader; that every button has text; touch targets; text at 100%, 200% and 300% and a
-  width of 320, with no cut and no sideways scroll; a Roborazzi screenshot; and the automatic accessibility
-  checks (R20). `test/…/testing/ScreenCoverageTest.kt` fails when a route of `Navigation.kt` has no test
-  that uses them (SC-012, FR-056).
+  any language of the app (FR-029, FR-030, FR-031). The list of languages is read from `locales_config.xml`
+  and never written in code, so a new language needs no change to the code (principle VIII), and
+  `docs/adding-a-language.md` gives the steps. `test/…/StringsParityTest.kt` fails when a text is missing in
+  any language or written in code. `test/…/LanguagesTest.kt` fails when the code names a language, and
+  proves, with a made-up third language that exists only for the test, that one enters the list and is used.
+- [ ] T034 Write the screen checks in `test/…/testing/ScreenChecks.kt`. For any screen, in every language of
+  the app and both themes, they check: names, roles, states and reading order through the semantics tree,
+  which stands for the screen reader; that every button has text; touch targets; a visible focus on every
+  control that can take it; text at 100%, 200% and 300% and a width of 320, with no cut and no sideways
+  scroll; a Roborazzi screenshot; and the automatic accessibility checks (R20).
+  `test/…/testing/ScreenCoverageTest.kt` fails when a route of `Navigation.kt` has no test that uses them
+  (SC-012, FR-056).
 - [ ] T035 Build the shared components in `androidApp/…/ui/components/`, as screens.md "The frame":
   `AppFrame.kt` ("Back" with its text, then the title), `MainButton.kt` (a border and no fill),
   `ListCard.kt`, `ResultLine.kt` (the result right below the action, FR-062), `UndoRow.kt`, `EmptyState.kt`,
@@ -259,8 +282,9 @@ the screen checks, and the sound with its voice packs.
 - [ ] T042 Write the pack builder in `tools/voice/build_pack.py`, with the complete phrase lists
   `tools/voice/phrases/en.toml` and `tools/voice/phrases/pt-BR.toml` and the numbers in words in
   `tools/voice/numbers_en.py` and `tools/voice/numbers_pt_br.py`: every key of T020, each one a whole
-  recording, written natively (R13, R25, FR-030). The builder refuses a clip with more than 10 ms of silence
-  at the start, a pack with uneven loudness, or a `Stop` longer than 0.4 s. With tests in
+  recording, written natively (R13, R25, FR-030). A new language brings its own phrase list and its numbers
+  in words beside these, and nothing else in the tool changes. The builder refuses a clip with more than 10
+  ms of silence at the start, a pack with uneven loudness, or a `Stop` longer than 0.4 s. With tests in
   `tools/voice/tests/`.
 - [ ] T043 Build one pack per language, with the voices chosen in T014, into
   `androidApp/src/main/assets/voices/`, each with its licence and source in its `index.json` and in
@@ -268,7 +292,8 @@ the screen checks, and the sound with its voice packs.
   pack. The English pack stays provisional until a native speaker hears it (T141).
 - [ ] T044 Build the first settings screens in `androidApp/…/ui/screens/settings/`: `SettingsScreen.kt`,
   which lists only the screens that already exist, `TextAndThemeScreen.kt` (FR-058, FR-059) and
-  `LanguageScreen.kt` (FR-029). With tests through the screen checks.
+  `LanguageScreen.kt`, which offers the phone's language and every language of the app (FR-029). With tests
+  through the screen checks.
 - [X] T045 [P] Add `LICENSE`, with the text of GPL-3.0, and `LICENSE-EXCEPTION.md`, with the additional
   permission for app stores under section 7, written for this project and marked as a draft until T139
   (R22). Start `docs/licences.md` with the notice of the Spec Kit files kept in the repository. Done on
@@ -405,9 +430,10 @@ the alert and the final weight.
   With tests for story 2, scenario 4.
 - [ ] T070 [P] [US2] Gather what must be said before a brew in `shared/…/core/brew/BeforeBrew.kt`, as
   brew-engine.md "Before the brew": what the scale cannot do on command and the app will do itself (FR-006);
-  a scale in ounces, which gets no target until it is in grams; and a scale battery at 20% or less. Nothing
-  is asked once the brew starts (FR-014). With tests for the edge cases "A scale that cannot tare or time on
-  command", "Scale in ounces" and "Low scale battery".
+  a scale in ounces, which gets no target until it is in grams; a scale battery at 20% or less; and the
+  notices that other parts hand over: brightness limited by battery saver, from T057, and later the voice
+  and the volume, from T086. Nothing is asked once the brew starts (FR-014). With tests for the edge cases
+  "A scale that cannot tare or time on command", "Scale in ounces" and "Low scale battery".
 - [ ] T071 [US2] Keep each brew: `shared/…/core/brew/BrewRecord.kt`, `db/Brew.sq` and
   `shared/…/data/BrewRepository.kt` (data-model.md → `Brew.startedAt`, `Brew.endedAt`, `Brew.kind`,
   `Brew.methodSnapshot`, `Brew.doseMg`, `Brew.totalMg`, `Brew.targetMg`, `Brew.finalWeightMg`,
@@ -419,7 +445,8 @@ the alert and the final weight.
   `Go`, `Stop`, `NoScale`, `Tared` when the person touches "Tare", and the final weight and time at the end
   of every brew (FR-025). When the app tares by itself, what is heard is `Go`, and the screen shows that it
   tared (R10). `Stop` may come with vibration, in `androidApp/…/platform/Vibration.kt`, when the person
-  turns it on (FR-019). With tests.
+  turns it on (FR-019). With tests, including that a tare by the engine is heard as `Go` alone and one by
+  the person's touch as `Tared`.
 - [ ] T073 [US2] Run the brew in a foreground service: `androidApp/…/brew/BrewService.kt` and
   `androidApp/…/brew/BrewController.kt` (R15). It starts at "Start", while the app is visible, and owns the
   scale, the clock, the engine and the sound. The screen only shows what the service holds, so rotating the
@@ -483,8 +510,8 @@ the alert and the final weight.
   beeps (FR-020); sensor mode, with beeps, a sound of its own for each of "switch", "go", "slower" and
   "faster", and no words during the brew (FR-021); the final weight and time spoken in both; a mode switched
   mid-brew used by the very next request (SC-018) and remembered (FR-022); and spoken numbers and the flow,
-  both off by default (FR-023, FR-024). With tests for story 3, scenarios 4, 5 and 6, and for a pour too
-  fast for both phrases.
+  both off by default (FR-023, FR-024). With tests for story 3, scenarios 4, 5 and 6, for a pour too fast
+  for both phrases, and that the target and the spoken numbers never use `GramsTenths`.
 - [ ] T085 [US3] Generate the sensor sounds in `androidApp/…/audio/Tones.kt`: five short sounds, unlike each
   other in rhythm and pitch, with no sample from elsewhere. Before "Start", `androidApp/…/audio/Preload.kt`
   keeps decoded the five brew words, `NoScale`, every target of the brew and the spoken numbers the settings
@@ -547,16 +574,17 @@ story 4, which needs a recipe to follow.
   black and on white, with nothing copied or traced from a manufacturer (FR-038, R19). Their licence goes
   into `docs/licences.md`. `test/…/ui/IllustrationsTest.kt` checks that each ready-made method has its own.
 - [ ] T096 [US5] Build "Methods" and "Edit method" in `androidApp/…/ui/screens/methods/MethodsScreen.kt` and
-  `androidApp/…/ui/screens/methods/EditMethodScreen.kt`: the name, the kind, when the time starts, what
-  still falls and the illustration (data-model.md → `Method.illustration`); create, edit, copy and delete
-  with undo, saying how many recipes use a method before it is deleted, and those recipes keep working
-  (FR-032). Each machine keeps its own "what still falls" (story 5, scenario 6). An illustration is
-  decorative for the screen reader: the name beside it is what is read (story 8, scenario 4). With tests,
-  including story 5, scenario 7.
+  `androidApp/…/ui/screens/methods/EditMethodScreen.kt`: registered one question per screen, as screens.md
+  "Registration in steps": the name, the kind, when the time starts, what still falls and the illustration
+  (data-model.md → `Method.illustration`); create, edit, copy and delete with undo, saying how many recipes
+  use a method before it is deleted, and those recipes keep working (FR-032). Each machine keeps its own
+  "what still falls" (story 5, scenario 6). An illustration is decorative for the screen reader: the name
+  beside it is what is read (story 8, scenario 4). With tests, including story 5, scenario 7.
 - [ ] T097 [US5] Build "Recipes" and "Recipe" in `androidApp/…/ui/screens/recipes/RecipesScreen.kt` and
-  `androidApp/…/ui/screens/recipes/RecipeScreen.kt`: the list, with what to do when it is empty; one recipe
-  with "Edit", "Copy" and "Delete"; and "Undo" in the deleted item's place until the person leaves. A very
-  long name wraps (edge cases "A very long recipe name" and "Empty list"). With tests.
+  `androidApp/…/ui/screens/recipes/RecipeScreen.kt`: the list, with "Methods" one touch away and what to do
+  when it is empty; one recipe with "Edit", "Copy" and "Delete"; and "Undo" in the deleted item's place
+  until the person leaves. A very long name wraps (edge cases "A very long recipe name" and "Empty list").
+  With tests.
 - [ ] T098 [US5] Build the registration in steps in
   `androidApp/…/ui/screens/recipes/editor/RecipeEditor.kt`, as screens.md "Registration in steps": one
   question per screen with "Step N of M", "Previous" keeping what was typed, the "equal pours" shortcut, and
@@ -610,10 +638,13 @@ starting.
   every item, and the edge cases "Vessel removed" and "A scale that comes back zeroed".
 - [ ] T107 [US4] Make a brew survive the app being closed: `db/BrewInProgress.sq` and
   `shared/…/data/BrewInProgressStore.kt` (data-model.md → `BrewInProgress.brewId`,
-  `BrewInProgress.stepIndex`, `BrewInProgress.tareOffsetMg`, `BrewInProgress.startedAt`,
-  `BrewInProgress.updatedAt`), written at every change of step or phase. On opening, the app offers to
-  continue or to end the brew, and ending saves it as interrupted. With tests: closed and reopened mid-brew,
-  the same step and the time continued (edge case "App closed or phone restarted").
+  `BrewInProgress.methodSnapshot`, `BrewInProgress.recipeSnapshot`, `BrewInProgress.vesselSnapshot`,
+  `BrewInProgress.alertMode`, `BrewInProgress.stepIndex`, `BrewInProgress.phase`,
+  `BrewInProgress.tareOffsetMg`, `BrewInProgress.startedAt`, `BrewInProgress.elapsedMs`,
+  `BrewInProgress.samples`, `BrewInProgress.updatedAt`), written at every change of step or phase. On
+  opening, the app offers to continue or to end the brew, and ending saves it as interrupted. With tests:
+  closed and reopened mid-brew, the same step, the time continued and what was measured before the close
+  still in the graph (edge case "App closed or phone restarted").
 - [ ] T108 [US4] Show a recipe on "Brew", in `androidApp/…/ui/screens/brew/BrewScreen.kt`: "Step 2 of 6, up
   to 100 g"; the words "Switch", "Go", "Slower" and "Faster" on the step line; "Next step" in its reserved
   place (FR-013); "Tare" offered when the app could not tare; and the choice when the scale comes back at
@@ -633,8 +664,9 @@ starting.
 - [ ] T112 [US8] 🔒 Hold the phone session for story 4, recorded in
   `specs/001-brew-app/checklists/phone-sessions.md`: the phone tests of this phase pass; with real water,
   the owner brews the OXO and V60 recipes from start to end without touching the phone, and answers a call
-  in the middle, as scenario 5 of quickstart.md (SC-009); with TalkBack on and the screen covered, the owner
-  picks a recipe and brews by ear alone, in each language; then the owner approves each new or changed
+  in the middle, as scenario 5 of quickstart.md; the count of SC-009, nine of ten brews with no touch after
+  starting, begins here in the same file and closes in T144; with TalkBack on and the screen covered, the
+  owner picks a recipe and brews by ear alone, in each language; then the owner approves each new or changed
   screen in both themes (FR-063, SC-015).
 
 **Checkpoint**: the daily pour-over works from start to end.
@@ -662,10 +694,11 @@ app's drink weight with the scale's reading minus the carafe's weight.
   already includes the vessel, nothing is subtracted (FR-051). With tests: tared by the app, by the scale's
   button, inferred, and not tared (story 6, scenario 4).
 - [ ] T116 [US6] Build "Vessels" and "Edit vessel" in `androidApp/…/ui/screens/vessels/VesselsScreen.kt` and
-  `androidApp/…/ui/screens/vessels/EditVesselScreen.kt`: the name, typed or dictated with the phone's
-  keyboard; "Save weight" from a stable reading, or the weight typed on the numeric keyboard; the saved
-  weight shown in a big number and spoken by the rule for the ear; and the request to weigh it dry (FR-049;
-  story 6, scenario 1; edge case "Wet vessel"). With tests.
+  `androidApp/…/ui/screens/vessels/EditVesselScreen.kt`: one question per screen, as screens.md
+  "Registration in steps": the name, typed or dictated with the phone's keyboard; then "Save weight" from a
+  stable reading, or the weight typed on the numeric keyboard; the saved weight shown in a big number and
+  spoken by the rule for the ear; and the request to weigh it dry (FR-049; story 6, scenario 1; edge case
+  "Wet vessel"). With tests.
 - [ ] T117 [US6] Build "Drink weight" in `androidApp/…/ui/screens/drink/DrinkWeightScreen.kt`, one touch
   away from "Brew result": the vessel, the reading and the drink's weight in a big number, spoken (FR-050;
   story 6, scenario 2). A recipe may name its vessel, asked in the registration and used without a question
@@ -764,9 +797,10 @@ licences and the publication.
 - [ ] T133 Keep the packet recorder and the delay meter for testers, in `debug/…/tools/RecorderScreen.kt`
   and `debug/…/tools/DelayMeterScreen.kt`, in both languages and through the screen checks, and remove the
   other proof pages under `debug/…/proofs/` (R23).
-- [ ] T134 [P] Build "About" in `androidApp/…/ui/screens/settings/AboutScreen.kt`: the app's licence, the
-  credits for the voices, the typeface and the illustrations, and the note that brand names only say what
-  the app works with (FR-066). With tests, and with `docs/licences.md` complete.
+- [ ] T134 [P] Build "About" in `androidApp/…/ui/screens/settings/AboutScreen.kt`: the app's licence; the
+  credits for the voices, the typeface and the illustrations; the libraries that ship with the app, each
+  with its licence's text, as `docs/licences.md` lists them; and the note that brand names only say what the
+  app works with (FR-066). With tests, and with `docs/licences.md` complete.
 - [ ] T135 Measure on the phone, in `androidTest/…/FirstScreenTest.kt`, that the first screen is ready, with
   the last recipe, within 2 s of opening the app (plan.md, "Performance Goals").
 - [ ] T136 🔒 Test the Lunar 2021 and the Pearl 2021 on the real scales, stories 1 to 4, by the owner, with
@@ -776,8 +810,9 @@ licences and the publication.
 - [ ] T137 🔒 Do the same for the owner's Black Mirror, if its model is supported, and mark Timemore `TESTED`
   in `shared/…/scales/ScaleCatalog.kt`. Acaia's old family and Bookoo stay `EXPERIMENTAL` until someone who
   owns one confirms them the same way, in `specs/001-brew-app/checklists/real-scales.md`.
-- [ ] T138 Run the security review and the code review over `shared/` and `androidApp/`, and fix what they
-  find.
+- [ ] T138 Run the accessibility reviewer on the screens of this phase,
+  `androidApp/…/ui/screens/settings/AboutScreen.kt` and the testers' tools under `debug/…/tools/`, then the
+  security review and the code review over `shared/` and `androidApp/`, and fix every finding.
 - [ ] T139 Check the licences before publication: `docs/licences.md` and `docs/protocol-sources.md`
   complete, nothing built in without a free licence compatible with the app's, and the wording of
   `LICENSE-EXCEPTION.md` reviewed (R22; publication gate).
@@ -788,12 +823,15 @@ licences and the publication.
   in `tools/voice/phrases/en.toml` and the English voice, natural in at least 9 of 10 brew phrases; the
   owner does the same, blind, for the Portuguese voice (SC-013; principle VI). Rebuild the packs if a phrase
   changes.
-- [ ] T142 🔒 Do the owner's low-vision test with real coffee, by the script in
-  `specs/001-brew-app/checklists/low-vision-manual.md`, in both themes (principle X).
+- [ ] T142 🔒 Write the script of the owner's low-vision test in
+  `specs/001-brew-app/checklists/low-vision-manual.md`, from stories 1 to 7, and do it with real coffee, in
+  both themes (principle X). Then the owner approves "About" and the testers' tools in both themes (FR-063,
+  SC-015).
 - [ ] T143 🔒 Have a person who uses a screen reader every day connect a scale, register a recipe and make a
   coffee without help, recorded in `specs/001-brew-app/checklists/phone-sessions.md` (SC-011).
-- [ ] T144 🔒 Run the whole of `specs/001-brew-app/quickstart.md`, scenario 11 included, and write
-  `README.md`: what the app is, how to build it and how to test a scale of another brand.
+- [ ] T144 🔒 Run the whole of `specs/001-brew-app/quickstart.md`, scenario 11 included, close the count of
+  SC-009 begun in T112, and write `README.md`: what the app is, how to build it, how to test a scale of
+  another brand and how to add a language.
 - [ ] T145 🔒 Take the app's final name and its application identifier from the owner, and set them in
   `androidApp/build.gradle.kts` and in the texts (R24). The identifier cannot change after the first
   publication.
@@ -825,8 +863,8 @@ Story 8 is priority P1 and has no phase, because it holds on every screen from t
 - Inside phase 1, T003 and T004 come first. If the project does not build on the build machine, nothing else
   starts.
 - A proof that waits holds back only what depends on it:
-  - P1 (T009) → T048, T051 and each profile's scale delay.
-  - P2 (T011) → T040 and the default delays of T027.
+  - P1 (T009) → T048, T051.
+  - P2 (T011) → T040, the default delays of T027 and each profile's scale delay.
   - P3 (T012) → T057.
   - P4 (T014) → T042 and T043.
   - P5 (T015) → T040 and T059.
@@ -853,7 +891,8 @@ phone → the reviewer → the phone session.
 
 - Phase 1: T002, T005 and T007, beside the project's first build.
 - Phase 2: T019 and T020; then T031, T038 and T045.
-- US1: the drivers T049, T050 and T051, after T048 sets the pattern.
+- US1: the drivers T049, T050 and T051, after T048 sets the pattern. Each writes its own section of
+  `docs/protocol-sources.md`.
 - US2: T065 and T070, beside the engine.
 - US3: T082 and T083.
 - US5: T093, T094 and T095.
@@ -875,5 +914,11 @@ for every task" says.
 
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
 - A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
-- **Open for `/speckit-analyze`**: how `NotTared` sounds in sensor mode, which uses no words (FR-021): the
-  word itself, or a sound of its own. Decide it before T103.
+- **Open with the owner, from `/speckit-analyze` on 2026-12-21.** Each is decided before the task named:
+  - Taring at "Start", and the start of an espresso when the scale tares by itself: before T067. Principle V
+    of the constitution may need an amendment, and screens.md then says where the screen shows a tare.
+  - How trouble sounds in sensor mode, which uses no words (`NotTared`, `ScaleBack`), and the phrase for a
+    scale that comes back at zero, in both modes: before T020.
+  - The list of every permission the app declares, approved once: before T030.
+  - Where "recognition over recall" of principle V applies: before T097.
+  - The application identifier, since changing it later erases what is on the phone: before T006.

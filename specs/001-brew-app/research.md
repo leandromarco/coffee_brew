@@ -173,8 +173,8 @@ owner's ear and eye.
 - **Decision**: the alert point is the spec's formula (FR-015): the target, minus what still falls,
   minus the flow times the sum of the reaction time and the delays. It is recomputed at every
   sample and fires once per target.
-- **The delays** are two numbers: the scale's, per driver and measured in P1, and the sound's, per
-  output (speaker, wired, Bluetooth earphones), measured in P2 and adjustable in the settings.
+- **The delays** are two numbers, both measured in P2: the scale's, per driver, and the sound's, per
+  output (speaker, wired, Bluetooth earphones), adjustable in the settings.
 - **Spoken mode**: the target is said only if it finishes before the alert point. Otherwise only
   "stop" is said, on time (story 3, scenario 2).
 - **Sensor mode**: the beeps follow the grams left to the alert point, not the seconds. With the
@@ -195,6 +195,9 @@ owner's ear and eye.
   screen shows that it tared, and what is heard is "go", which is never said without the zero
   confirmed. The word for "tared" is spoken when the person touches "Tare". Speech stays minimal
   (principle VI), and the person still learns of every tare (principle V).
+- **A scale that tares by itself**: the owner reports that the Lunar already tares by itself for
+  espresso (2026-12-21). P1 records what the app receives when a scale tares, and starts its timer,
+  by itself.
 - **A scale that cannot tare or time on command**: the app subtracts the weight and keeps its own
   time, through the same interface, and says so before the brew (FR-006).
 - **Rules and tests**: [brew-engine.md](contracts/brew-engine.md).
@@ -336,10 +339,21 @@ owner's ear and eye.
   Android's per-app language support (AppCompat on Android 12, the system's own from Android 13).
 - **Mid-brew** (edge case "language changed"): Android recreates the screen when the language
   changes, and the brew lives in the service (R15), so it does not restart.
-- **A test** fails if a text exists in one language and not in the other, or if a screen cuts text in
-  either.
-- **A new language** is a new resource folder and a new voice pack, with no code change (principle
-  VIII).
+- **A test** fails if a text exists in one language and not in another, or if a screen cuts text in
+  any of them.
+- **A new language** needs no change to the app's code (principle VIII), which the owner confirmed
+  as important on 2026-12-21. It is:
+  - one folder of texts, `res/values-<tag>/strings.xml`, and one line in `locales_config.xml`;
+  - one phrase list in `tools/voice/phrases/`, with its numbers in words, and, when there is a voice
+    with a free licence, one voice pack. Without a pack, the phone's own voice speaks that language.
+- **What depends on the language sits in the texts**: the decimal mark, the unit, plurals and the
+  order of the words. The list of languages is read from the resources. The code never names a
+  language, and a test fails if it does.
+- **Tests run over every language the app has**, not over a fixed pair. A made-up third language,
+  only in the tests, proves that one enters with no change to the code. To try first: Android's
+  pseudo-locales.
+- **Not checked**: languages written from right to left. The screens use start and end, never left
+  and right, so they can follow, but a real test waits for the first such language.
 
 ## R19. Illustrations
 
@@ -396,6 +410,8 @@ owner's ear and eye.
   - SIL OFL 1.1: the typeface.
   - Voices: each one's own licence (R13).
   - Test tools (Robolectric, Roborazzi, Turbine) are not shipped.
+- **The app shows them**: "About" lists the libraries that ship with the app, each with its
+  licence's text, because Apache-2.0 asks that the licence go with the app (FR-066).
 - **F-Droid**: nothing proprietary is used, and no Google Play library is required.
 
 ## R23. Proofs on the real phone, before building on top
@@ -408,7 +424,8 @@ decisions named.
   silent when the weight is stable; see whether the 0.01 g mode comes through. May change R6, R8 and
   R10.
 - **P2. Delay.** From the scale to the screen and to the sound, through the speaker, wired earphones
-  and Bluetooth earphones. May change R9 and R12.
+  and Bluetooth earphones, and the scale's own delay, from the weight landing to its packet. May
+  change R9 and R12.
 - **P3. Brightness.** Full brightness on the brew screen, restored on leaving, with the screen kept
   on. May change R17.
 - **P4. Voices.** Three or four candidates per language, ten phrases each, heard blind; the licence of
@@ -433,6 +450,8 @@ device name, which often carries part of the address.
 - The app's final name and its application identifier, before the first publication. The identifier
   cannot change afterwards.
 - A native English speaker for the phrases and the voice.
+- A person who uses a screen reader every day (SC-011), and someone who owns a scale of each other
+  brand, to confirm it.
 - Every push to GitHub.
 
 ## R25. Decimals in speech

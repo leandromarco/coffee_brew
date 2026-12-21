@@ -1,6 +1,6 @@
 # Feature Specification: Accessible coffee brewing app, first version
 
-**Feature directory**: `specs/001-brew-app` (no branch was created)
+**Feature directory**: `specs/001-brew-app` | **Branch**: `001-brew-app`
 
 **Created**: 2026-12-20 (rewritten in English the same day)
 
@@ -63,6 +63,8 @@ sections named for the specification.
 - Q: When the app tares by itself, does it say so aloud? → A: The screen shows that it tared, and what is
   heard is "go", said only after the zero is confirmed. The word for "tared" is spoken when the person
   touches "Tare".
+- Q: Must it be easy to add another language later? → A: Yes, that is important. A new language enters with
+  its texts and, when there is one, its voice, without changing the app's code.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -130,7 +132,7 @@ of the alert and the final weight.
    a machine where 3 g still fall after the pump stops, **When** the weight reaches 31.2 g, **Then** the app
    alerts to stop.
 4. **Given** the first espresso with a new method, **When** it ends, **Then** the app says how much coffee
-   fell after the alert and offers to use that value from then on. Without the person's choice, nothing
+   fell after the pump stopped and offers to use that value from then on. Without the person's choice, nothing
    changes.
 5. **Given** a pour that always overshoots, **When** the person raises the reaction time in the settings,
    **Then** the next alert comes earlier.
@@ -463,7 +465,8 @@ lost.
 **Languages**
 
 - **FR-029**: Everything the person sees or hears MUST exist in Brazilian Portuguese and in English. The
-  app follows the phone's language and can be set to the other one in the app.
+  app follows the phone's language and can be set to another one in the app. A new language MUST be
+  addable without changing the app's code.
 - **FR-030**: Each phrase MUST be written natively in each language, not translated word for word.
 - **FR-031**: Numbers, decimals and units MUST follow the chosen language, on screen and in speech.
 
@@ -552,7 +555,7 @@ lost.
 - **FR-065**: The person MUST be able to save methods, recipes, vessels and history to a file and bring
   them back, without silently overwriting anything.
 - **FR-066**: The app MUST show its own licence and the credits for the voices, the typeface and the
-  illustrations.
+  illustrations, and the licence of everything else built into it.
 
 ### Key Entities
 

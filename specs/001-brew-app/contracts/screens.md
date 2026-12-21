@@ -60,16 +60,18 @@ and landscape, and both themes (FR-063).
   "Weigh the drink"; "Done".
 - **Drink weight**: the vessel, the reading and the drink's weight in a big number, spoken (story 6).
 - **Weigh**: plain weighing, with "Tare", "Listen", the time, and "Set a target".
-- **Recipes**, **Recipe** and **Edit recipe**: the list; one recipe with "Start", "Edit", "Copy" and
-  "Delete"; and the registration in steps (story 5).
-- **Methods** and **Edit method**: name, kind, when the time starts, what still falls, illustration.
+- **Recipes**, **Recipe** and **Edit recipe**: the list, with "Methods" one touch away; one recipe
+  with "Start", "Edit", "Copy" and "Delete"; and the registration in steps (story 5).
+- **Methods** and **Edit method**, reached from "Recipes": name, kind, when the time starts, what
+  still falls, illustration.
 - **Vessels** and **Edit vessel**: name and "Save weight" from the scale, or typed (FR-049).
 - **History** and **Brew detail**: the list by date; the summary in words, then the graph (story 7).
 - **Settings**: "Alerts and voice", "Language", "Text and theme", "Brightness", "Scales", "History",
   "Copy" and "About", each on its own screen.
 - **Copy**: "Save a copy" and "Bring a copy back" (story 9).
-- **About**: the licence and the credits for voices, typeface and illustrations (FR-066), and the
-  note that brand names only say what the app works with.
+- **About**: the licence, the credits for voices, typeface and illustrations, the libraries that
+  ship with the app, each with its licence (FR-066), and the note that brand names only say what the
+  app works with.
 - **Debug build only**: the comparison page, the packet recorder and the delay meter.
 
 ## Brew screen
@@ -102,8 +104,16 @@ Rules:
   the setting in both; restored on leaving (FR-012). The screen stays on (FR-011).
 - Nothing asks a question, requests a permission or offers an update here (FR-014).
 
+## Weigh
+
+"Weigh" follows every rule of the brew screen that applies to it: the weight as the largest element
+and the time as the second, the size fixed when the screen opens, buttons at least 64 high that
+never move, portrait and landscape, "No scale" in place of the weight, the screen kept on and the
+brightness. Where the spec and the constitution say "the brew screen", they mean "Weigh" and "Brew".
+
 ## Registration in steps (FR-037)
 
+- Recipes, methods and vessels are all registered this way (principle V).
 - One question per screen, with "Step N of M".
 - "Previous" keeps what was typed. On the first step it is not greyed out: it says it is the first.
 - Number fields open the numeric keyboard and accept comma and point.
@@ -130,22 +140,25 @@ Rules:
 - Every text exists in English and in Brazilian Portuguese, in resource files, never in code
   (FR-029).
 - Numbers, decimals and units follow the chosen language (FR-031).
+- The languages offered come from the resources, never from a list in the code. A new one needs no
+  change to the code (principle VIII).
 
 ## Required tests, for every screen
 
-In both languages and both themes:
+In every language of the app and both themes:
 
 - Names, roles, states and reading order.
 - Every button has text; touch targets; 64 high on the brew screen.
+- Focus visible on every control that can take it.
 - Text at 100%, 200% and 300%, and a width of 320, with no cut and no sideways scroll.
 - Contrast of 7:1 for every text token; in the dark theme, text lighter than its background.
 - No colour, size or spacing outside the tokens.
-- No text missing in either language.
+- No text missing in any language.
 - A screenshot, compared with the approved one.
 - The automatic accessibility checks of R20.
 
-For the brew screen, also: the weight's size unchanged from 9.9 g to 2000.0 g; buttons in the same
-place in every state; "No scale" in place of the weight; portrait and landscape.
+For the brew screen and for "Weigh", also: the weight's size unchanged from 9.9 g to 2000.0 g; buttons
+in the same place in every state; "No scale" in place of the weight; portrait and landscape.
 
 Before a screen is accepted: the accessibility reviewer has no open finding, and the owner has
 approved it on their phone.

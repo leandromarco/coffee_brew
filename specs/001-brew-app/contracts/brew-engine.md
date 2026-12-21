@@ -123,8 +123,8 @@ The engine tares by itself only here and at "Start".
 - Measured = final weight − weight when the pump stopped. With no stop detected, nothing is measured.
 - After the brew, the engine reports the measured value and proposes the middle one of the method's
   last three. It is applied only if the person accepts.
-- Story 2, scenario 4, says "after the alert". The value proposed is the part after the pump stopped,
-  because the reaction time is already in the alert's formula.
+- The value is the part after the pump stopped, not after the alert, because the reaction time is
+  already in the alert's formula (story 2, scenario 4).
 
 ## The tare ledger (FR-051)
 
