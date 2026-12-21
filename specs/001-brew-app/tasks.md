@@ -147,9 +147,10 @@ one who uses them, so they follow the frame of T006.
   a live region, and a "stop" from the sound probe, with and without asking for audio focus. The owner turns
   TalkBack on, on the phone only, and listens for overlap with words and with beeps. Result in
   `specs/001-brew-app/proofs.md` (R14).
-- [ ] T016 🔒 Run proof P6 with `debug/…/proofs/ProofService.kt`, a foreground service started from a visible
-  page that beeps every few seconds: with another app open and with the screen locked, the sound carries on
-  and the notice shows. Result in `specs/001-brew-app/proofs.md` (R15).
+- [ ] T016 🔒 Run proof P6 with `debug/…/proofs/ProofService.kt`, a foreground service of the type "connected
+  device", started from a visible page, that beeps every few seconds: with another app open and with the
+  screen locked, the sound carries on and the notice shows. Result in `specs/001-brew-app/proofs.md` (R15,
+  R27). If the sound stops, the owner is asked before the type "media playback" is tried.
 - [ ] T017 Write each proof's result under R23 in `specs/001-brew-app/research.md`, from the measurements in
   `specs/001-brew-app/proofs.md`, and adjust R2, R4, R6, R8 to R10, R12 to R15 and R17, and the contracts
   they touch. Take to the owner any decision that changed.
@@ -223,7 +224,8 @@ the screen checks, and the sound with its voice packs.
 - [ ] T030 Create the app's shell: `androidApp/…/MainActivity.kt`, `androidApp/…/AppContainer.kt` with the
   wiring by hand (R2), the routes in `androidApp/…/ui/Navigation.kt`, and `debug/…/DebugWiring.kt`, which
   lets the debug build and the phone tests run on the simulated scale. `test/…/ManifestTest.kt` fails if the
-  app asks for the internet or for a permission outside R5 and R15 (FR-064).
+  app asks for the internet or for a permission outside the list of R27, and if the installed app asks for
+  the microphone, which only the debug build may have (FR-064).
 - [ ] T031 [P] Add Atkinson Hyperlegible Next to `res/font/`, with its licence (SIL OFL 1.1) and its source
   in `docs/licences.md` (R17).
 - [ ] T032 Build the single visual system in `androidApp/…/ui/theme/`: `Tokens.kt`, `Color.kt`, `Type.kt`
@@ -453,10 +455,10 @@ the alert and the final weight.
   `androidApp/…/platform/Vibration.kt`, when the person turns it on (FR-019). With tests, including that a
   tare by the engine is heard as `Go` alone and one by the person's touch as `Tared`.
 - [ ] T073 [US2] Run the brew in a foreground service: `androidApp/…/brew/BrewService.kt` and
-  `androidApp/…/brew/BrewController.kt` (R15). It starts at "Start", while the app is visible, and owns the
-  scale, the clock, the engine and the sound. The screen only shows what the service holds, so rotating the
-  phone or leaving the screen does not touch the brew (FR-047). The permission for its notice is asked
-  before the brew, never during (FR-014). With tests, and on the phone
+  `androidApp/…/brew/BrewController.kt` (R15), of the type P6 confirmed (R27). It starts at "Start", while
+  the app is visible, and owns the scale, the clock, the engine and the sound. The screen only shows what
+  the service holds, so rotating the phone or leaving the screen does not touch the brew (FR-047). The
+  permission for its notice is asked before the brew, never during (FR-014). With tests, and on the phone
   `androidTest/…/brew/BackgroundBrewTest.kt`: the alerts still sound under another app and with the screen
   locked.
 - [ ] T074 [US2] Build "Set a target" in `androidApp/…/ui/screens/brew/SetTargetScreen.kt`, reached from
@@ -923,6 +925,5 @@ for every task" says.
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
 - A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
 - **Open with the owner, from `/speckit-analyze` on 2026-12-21.** Each is decided before the task named:
-  - The list of every permission the app declares, approved once: before T030.
   - Where "recognition over recall" of principle V applies: before T097.
   - The application identifier, since changing it later erases what is on the phone: before T006.

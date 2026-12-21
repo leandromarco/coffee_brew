@@ -437,7 +437,8 @@ decisions named.
 - **P4. Voices.** Three or four candidates per language, ten phrases each, heard blind; the licence of
   each. May change R13.
 - **P5. Screen reader.** A brew with TalkBack on. May change R14.
-- **P6. Background.** A brew under another app and with the screen locked. May change R15.
+- **P6. Background.** A brew under another app and with the screen locked. May change R15 and
+  R27.
 - **P7. Build.** The empty project builds and its tests run on the build machine of R4. May change
   R2 and R4.
 
@@ -458,6 +459,7 @@ device name, which often carries part of the address.
 - A native English speaker for the phrases and the voice.
 - A person who uses a screen reader every day (SC-011), and someone who owns a scale of each other
   brand, to confirm it.
+- Any permission outside the list of R27.
 - Every push to GitHub.
 
 ## R25. Decimals in speech
@@ -525,6 +527,26 @@ What the app does at "Start" was decided the same day: see R10.
   - For pour-over the scales leave the tare to the person, so a tare by the app at "Start" still
     helps there.
 
+## R27. Every permission the app declares
+
+Approved by the owner on 2026-12-21, as one list. A test of the manifest fails on any other, and a
+new one needs the owner's yes first.
+
+- **Asked of the person, before the brew and never during** (FR-014):
+  - "Nearby devices", to find and connect the scale: `BLUETOOTH_SCAN`, flagged `neverForLocation`,
+    and `BLUETOOTH_CONNECT` (R5).
+  - Notifications, so the notice of a brew in progress can be seen: `POST_NOTIFICATIONS` (R15).
+- **Given at install, with no question**:
+  - The foreground service of the brew, of the type "connected device": `FOREGROUND_SERVICE` and
+    `FOREGROUND_SERVICE_CONNECTED_DEVICE` (R15).
+  - Vibration with "stop", when the person turns it on: `VIBRATE` (FR-019).
+- **Only in the debug build, never in the app people install**: the microphone, `RECORD_AUDIO`, to
+  measure the delay in proof P2.
+- **Never declared**: the internet, location, storage and the camera (FR-064).
+- **Open until P6**: for sound in the background, Android 17 recommends a service of the type
+  "media playback". By the written rule ours is enough, since it starts while the app is visible.
+  If P6 shows that it is not, the owner is asked before the other type is added.
+
 ## Sources
 
 - Compose on iPhone: [accessibility](https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html)
@@ -532,6 +554,7 @@ What the app does at "Start" was decided the same day: see R10.
   [Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions),
   [Android 17 changes for all apps](https://developer.android.com/about/versions/17/behavior-changes-all),
   [background audio hardening](https://developer.android.com/about/versions/17/changes/bg-audio),
+  [foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types),
   [audio latency](https://developer.android.com/ndk/guides/audio/audio-latency),
   [Compose accessibility testing](https://developer.android.com/develop/ui/compose/accessibility/testing),
   [KMP library plugin](https://developer.android.com/kotlin/multiplatform/plugin)

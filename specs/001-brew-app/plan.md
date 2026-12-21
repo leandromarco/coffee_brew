@@ -121,7 +121,7 @@ No violations. Research can proceed.
 specs/001-brew-app/
 ├── spec.md
 ├── plan.md                  # this file
-├── research.md              # decisions R1 to R26, proofs P1 to P7
+├── research.md              # decisions R1 to R27, proofs P1 to P7
 ├── data-model.md
 ├── quickstart.md            # validation from end to end
 ├── contracts/
@@ -202,7 +202,8 @@ one more app on top of `shared`.
 ## Build order
 
 1. **Proofs on the real phone** (R23, P1 to P7). Their results may change R2, R4, R6, R8 to R10,
-   R12 to R15 and R17, and are recorded in [research.md](research.md) before anything is built on top.
+   R12 to R15, R17 and R27, and are recorded in [research.md](research.md) before anything is built
+   on top.
 2. **Base**: the project skeleton, the visual system and the comparison page, the simulated scale,
    the calculations and the sound engine.
 3. **Stories 1, 2, 3 and 8** (P1): see the weight, stop at the target, choose the alert, and do it
