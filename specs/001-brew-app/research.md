@@ -191,6 +191,10 @@ owner's ear and eye.
   step does not move the next (story 4, scenario 6).
 - **Taring by itself** happens only at a vessel change planned in the recipe, with the weight
   stable, and "go" is said only after the zero is confirmed (FR-043).
+- **Taring at "Start"** (decided with the owner on 2026-12-21; constitution 1.1.1): "Start" is the
+  person's touch, and the app tares then only if the scale is not at zero. For a pour it shows the
+  tare and says "go". For espresso there is no "go", and the time is the scale's own when the
+  scale counts it (R26).
 - **Confirming a tare** (answered by the owner on 2026-12-21): when the app tares by itself, the
   screen shows that it tared, and what is heard is "go", which is never said without the zero
   confirmed. The word for "tared" is spoken when the person touches "Tare". Speech stays minimal
@@ -481,6 +485,44 @@ FR-027.
   decimal built from two clips, "eighteen" then "point three" (assembled speech, against
   principle VI).
 
+## R26. Scales that tare and time by themselves
+
+Researched on 2026-12-21, after the owner said that the Lunar already tares by itself for espresso.
+What the app does at "Start" was decided the same day: see R10.
+
+- **Lunar 2021** (Acaia's manual, revision of 2024): seven modes, all on by default, changed by
+  holding the power button. Three of them tare by themselves, in the manual's words "when a stable
+  weight is placed on the scale":
+  - mode 4 tares, and its timer starts at the first drops;
+  - mode 5 tares and starts the timer at once, so the time includes the pre-infusion;
+  - mode 6 only tares.
+- **Its other modes**: mode 3 starts the timer at the first drops and leaves the tare to the person.
+  Mode 7 is for pour-over: the person tares, and the timer starts at the first water.
+- **Its timer stops by itself** when the espresso stops flowing or the cup is removed. In mode 7,
+  only when the equipment is removed.
+- **It resets by itself**: with the cup removed and 30 s idle (setting: off, 10 or 30), it zeroes
+  the timer and tares again. With no flow for 60 s (setting: 10 to 120) it resets too.
+- **Its flow detection is tuned for espresso**: the manual warns that the timer of mode 3 may not
+  trigger with a kettle.
+- **Pearl 2021** (Acaia's manual): five modes, and only weighing and dual display are on by
+  default. Its pour-over mode starts the timer at the first water, and the person tares. Its
+  portafilter and beverage modes tare by themselves at each step.
+- **Bookoo** (the maker's protocol): an automatic mode that waits for the first drops. Every weight
+  packet carries the scale's own time. The Ultra also sends an event when a brew starts or stops by
+  itself; the Mini does not.
+- **Timemore** (the maker's protocol, v1.0.3): no automatic mode in the document. Every weight
+  packet carries the scale's time in seconds, and a notice is sent when the timer's state changes.
+- **Not found**: what an Acaia scale sends over Bluetooth when it tares or starts its timer by
+  itself, and any way for an app to ask which mode a scale is in. P1 records what arrives.
+- **What follows for the app**, whatever is decided about "Start":
+  - A tare or a timer started by the scale is followed, as FR-006 and FR-046 already say for the
+    scale's buttons and its automatic timer. It is never treated as trouble, and the app never
+    fights it.
+  - The app's rules depend only on what arrives: the weight, the time, and events when the scale
+    sends them. They never depend on knowing the scale's mode.
+  - For pour-over the scales leave the tare to the person, so a tare by the app at "Start" still
+    helps there.
+
 ## Sources
 
 - Compose on iPhone: [accessibility](https://kotlinlang.org/docs/multiplatform/compose-ios-accessibility.html)
@@ -495,6 +537,8 @@ FR-027.
   [Roborazzi](https://github.com/takahirom/roborazzi), [Robolectric](https://github.com/robolectric/robolectric)
 - Acaia: [AcaiaArduinoBLE (MIT)](https://github.com/tatemazer/AcaiaArduinoBLE),
   [LunarGateway (MIT)](https://github.com/frowin/LunarGateway), [btscale (ISC)](https://github.com/bpowers/btscale)
+- Acaia's manuals: [Lunar 2021](https://home.lamarzoccousa.com/wp-content/uploads/2025/01/Lunar2021_MAN_AEAF16001_EN.pdf),
+  [Pearl 2021](https://cdn.shopify.com/s/files/1/1656/1527/files/Pearl2021_USER_MANUAL.pdf)
 - Bookoo: [official protocols (MIT)](https://github.com/BooKooCode/OpenSource)
 - Timemore: [official protocol](https://github.com/TIMEMORE-COFFEE/open-scale-protocol),
   [ha-timemore-dot (MIT)](https://github.com/ayn/ha-timemore-dot)

@@ -80,7 +80,7 @@ From top to bottom, in portrait:
 
 1. The scale's state, in words and small: "Lunar connected, battery 80%".
 2. The step line: "Step 2 of 6, up to 100 g". The word of the moment takes its place: **STOP**,
-   "Switch", "Go", "Slower", "Faster".
+   "Switch", "Tared", "Go", "Slower", "Faster". When "go" follows a tare, it reads "Tared. Go".
 3. The weight, the largest element.
 4. The time, the second largest.
 5. A thick bar up to the target, with a mark at the alert point (FR-009).

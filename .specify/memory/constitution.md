@@ -82,8 +82,9 @@ say the numbers and keep the rhythm (ABNT NBR ISO 9241-11 and ISO 9241-110).
   must be asked is asked before.
 - What changes mid-brew, such as the alert mode, is **one touch** away.
 - Repeated touches by mistake, with a wet or trembling finger, MUST NOT skip a step.
-- The app only tares by itself at a change planned in the recipe, with the weight stable, and it says
-  that it tared.
+- The app tares at "Start", which is the person's own touch, and by itself only at a change planned
+  in the recipe, always with the weight stable. It shows that it tared, and "go" is heard only after
+  the zero is confirmed.
 - **No mental arithmetic:** the app does the sums a person would otherwise do in their head, such as
   subtracting a vessel's empty weight to get the weight of the drink.
 - **Recognition over recall:** what already exists is suggested from any word of its name.
@@ -249,5 +250,11 @@ included, as **free software**.
   `/speckit-analyze` checks compliance before implementation.
 - **Origin:** adapted from the constitutions of two earlier projects by the owner. Version 1.0.0 was
   written in Portuguese; 1.1.0 rewrites it in English with the amendments of 2026-12-20.
+- **Amendment 1.1.1, 2026-12-21**, a clarification approved by the owner. Principle V said that the
+  app only tares by itself at a planned change, "and it says that it tared". It now says that the
+  app also tares at "Start", by the person's touch, that it shows the tare, and that "go" is heard
+  only after the zero is confirmed. Why: the plan tares at "Start", some scales already tare by
+  themselves for espresso, and the owner chose to hear only "go". Plan checked the same day:
+  `specs/001-brew-app`.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-20 | **Last amended**: 2026-12-20
+**Version**: 1.1.1 | **Ratified**: 2026-12-20 | **Last amended**: 2026-12-21

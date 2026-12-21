@@ -343,8 +343,9 @@ weight from a distance, without a magnifier.
   connects to the last one on opening and after a drop, and falls back to a search; with two scales on, it
   picks the last one used (FR-003). It tares and controls the time on command, does it itself by subtracting
   the weight or keeping its own time when the scale answers `NotSupported`, and follows the scale's own
-  buttons (FR-006; edge case "The scale's own buttons"). With tests on the simulated scale: reconnection on
-  opening and after a drop, and a dropped scale told within 2 s every time (SC-008).
+  buttons and what the scale does by itself in its automatic modes (FR-006, R26; edge case "The scale's own
+  buttons"). With tests on the simulated scale: reconnection on opening and after a drop, and a dropped
+  scale told within 2 s every time (SC-008).
 - [ ] T054 [US1] Carry the bytes in `androidApp/…/ble/KableTransport.kt`, which implements `ScaleTransport`
   with Kable (R5), and handle the permission in `androidApp/…/ble/BluetoothPermission.kt`: asked only after
   the app explains why, and `BLOCKED`, with what to do, when it is refused or Bluetooth is off. The address
@@ -415,15 +416,19 @@ the alert and the final weight.
   the rule noticed (FR-040). With tests.
 - [ ] T067 [US2] Write the brew engine for one target in `shared/…/core/brew/BrewEngine.kt` and
   `shared/…/core/brew/BrewState.kt`, as brew-engine.md "Starting", "A pour" and "Touches": "Start" tares
-  with the weight stable and confirms the zero, then asks for "go"; the time starts at the touch or at the
-  first water, as the method says (FR-045); at the alert point it asks for "stop"; "Stop" ends the brew;
-  "Tare" keeps the target matching the scale; and a target already passed gets "stop" at once. With tests on
-  the simulated scale for story 2, scenarios 1, 2 and 5, and the edge case "Target already passed".
+  only when the scale is not at zero, with the weight stable, and confirms the zero; for a pour it then asks
+  for "go"; the time starts at the touch or at the first water, as the method says, or follows the scale's
+  own timer when the scale runs one (FR-045, FR-046, R26); at the alert point it asks for "stop"; "Stop"
+  ends the brew; "Tare" keeps the target matching the scale; and a target already passed gets "stop" at
+  once. With tests on the simulated scale for story 2, scenarios 1, 2 and 5, the edge case "Target already
+  passed", and "Start" with the scale already at zero, which sends no tare.
 - [ ] T068 [US2] Add espresso to the engine in `shared/…/core/brew/EspressoEnd.kt`, as brew-engine.md
   "Espresso": the time stops at the touch, in the app or on the scale, or at a sharp fall of the flow, armed
   only after the alert or half the target; a slow fall never stops it; the final weight is taken when the
-  dripping ends; and the scale's own automatic timer is followed (FR-046). With tests: story 2, scenarios 3
-  and 6, a sharp fall, a slow fall, a pause in pre-infusion, and the edge case "A very slow espresso".
+  dripping ends; the scale's own automatic timer is followed, in its start and in its stop; there is no
+  "go"; and when coffee falls before the zero is confirmed, the engine subtracts the weight it saw at
+  "Start" (FR-046, R26). With tests: story 2, scenarios 3 and 6, a sharp fall, a slow fall, a pause in
+  pre-infusion, a scale that tares and times by itself, and the edge case "A very slow espresso".
 - [ ] T069 [US2] Measure what still falls in `shared/…/core/brew/AfterStop.kt`: the final weight minus the
   weight when the pump stopped, kept with the method, and a proposal from the middle of the last three,
   which changes nothing unless the person accepts (FR-017; data-model.md → `Method.afterStopMeasuredMg`).
@@ -443,10 +448,10 @@ the alert and the final weight.
   saved. With tests, including that no address is ever kept in a brew.
 - [ ] T072 [US2] Turn what the engine reports into sound requests in `shared/…/core/alert/Announcer.kt`:
   `Go`, `Stop`, `NoScale`, `Tared` when the person touches "Tare", and the final weight and time at the end
-  of every brew (FR-025). When the app tares by itself, what is heard is `Go`, and the screen shows that it
-  tared (R10). `Stop` may come with vibration, in `androidApp/…/platform/Vibration.kt`, when the person
-  turns it on (FR-019). With tests, including that a tare by the engine is heard as `Go` alone and one by
-  the person's touch as `Tared`.
+  of every brew (FR-025). When the app tares, what is heard is `Go`, and the screen shows that it tared; in
+  espresso there is no `Go` (R10). `Stop` may come with vibration, in `androidApp/…/platform/Vibration.kt`,
+  when the person turns it on (FR-019). With tests, including that a tare by the engine is heard as `Go`
+  alone and one by the person's touch as `Tared`.
 - [ ] T073 [US2] Run the brew in a foreground service: `androidApp/…/brew/BrewService.kt` and
   `androidApp/…/brew/BrewController.kt` (R15). It starts at "Start", while the app is visible, and owns the
   scale, the clock, the engine and the sound. The screen only shows what the service holds, so rotating the
@@ -461,12 +466,12 @@ the alert and the final weight.
   With tests.
 - [ ] T075 [US2] Build "Brew" in `androidApp/…/ui/screens/brew/BrewScreen.kt`, with its state holder, as
   screens.md "Brew screen": the scale's state in words (FR-004), the step line with the word of the moment,
-  **STOP** as a large word (FR-019), the weight, the time, and the thick bar up to the target with a mark at
-  the alert point (FR-009); "Stop", "Tare" and "Listen" in fixed places, with the places of the alert mode,
-  "Next step" and "Show graph" reserved from now, so no button ever moves (FR-013); portrait and landscape
-  (FR-010); the screen on and bright (FR-011, FR-012); no question, permission or update here (FR-014); and
-  the weight never announced on its own (FR-057). With tests through the screen checks, and the extra checks
-  screens.md asks of the brew screen.
+  which includes "Tared" at every tare, **STOP** as a large word (FR-019), the weight, the time, and the
+  thick bar up to the target with a mark at the alert point (FR-009); "Stop", "Tare" and "Listen" in fixed
+  places, with the places of the alert mode, "Next step" and "Show graph" reserved from now, so no button
+  ever moves (FR-013); portrait and landscape (FR-010); the screen on and bright (FR-011, FR-012); no
+  question, permission or update here (FR-014); and the weight never announced on its own (FR-057). With
+  tests through the screen checks, and the extra checks screens.md asks of the brew screen.
 - [ ] T076 [US2] Build "Brew result" in `androidApp/…/ui/screens/brew/BrewResultScreen.kt`: the final weight
   and time, shown and spoken (FR-025); for espresso, what still fell and the offer to use that value from
   then on, which changes nothing without the person's choice (story 2, scenarios 4 and 6); and "Done". With
@@ -633,9 +638,10 @@ starting.
   touches in a row by mistake").
 - [ ] T106 [US4] Handle trouble mid-brew in `shared/…/core/brew/Trouble.kt`, as brew-engine.md "Trouble": a
   vessel removed shows the negative weight, with no alert and no end of step; with no scale, the time and
-  the step carry on, and the brew continues when the scale is back (story 4, scenario 8); and a scale back
-  at zero suspends the target alerts until the person chooses "Continue from…" or "End". With tests for
-  every item, and the edge cases "Vessel removed" and "A scale that comes back zeroed".
+  the step carry on, and the brew continues when the scale is back (story 4, scenario 8); a scale back at
+  zero after a drop suspends the target alerts until the person chooses "Continue from…" or "End"; and a
+  scale that tares by itself is followed as a tare, never as trouble (R26). With tests for every item, and
+  the edge cases "Vessel removed" and "A scale that comes back zeroed".
 - [ ] T107 [US4] Make a brew survive the app being closed: `db/BrewInProgress.sq` and
   `shared/…/data/BrewInProgressStore.kt` (data-model.md → `BrewInProgress.brewId`,
   `BrewInProgress.methodSnapshot`, `BrewInProgress.recipeSnapshot`, `BrewInProgress.vesselSnapshot`,
@@ -646,9 +652,10 @@ starting.
   closed and reopened mid-brew, the same step, the time continued and what was measured before the close
   still in the graph (edge case "App closed or phone restarted").
 - [ ] T108 [US4] Show a recipe on "Brew", in `androidApp/…/ui/screens/brew/BrewScreen.kt`: "Step 2 of 6, up
-  to 100 g"; the words "Switch", "Go", "Slower" and "Faster" on the step line; "Next step" in its reserved
-  place (FR-013); "Tare" offered when the app could not tare; and the choice when the scale comes back at
-  zero. With tests through the screen checks, in every state.
+  to 100 g"; the words "Switch", "Tared", "Go", "Slower" and "Faster" on the step line, with "Tared. Go"
+  when "go" follows a tare; "Next step" in its reserved place (FR-013); "Tare" offered when the app could
+  not tare; and the choice when the scale comes back at zero. With tests through the screen checks, in every
+  state.
 - [ ] T109 [US4] Start a recipe from "Home" and from "Recipe", in
   `androidApp/…/ui/screens/home/HomeScreen.kt` and `androidApp/…/ui/screens/recipes/RecipeScreen.kt`: the
   first screen brings the last recipe used, ready to start, and the offer to continue a brew found in
@@ -915,8 +922,6 @@ for every task" says.
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
 - A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
 - **Open with the owner, from `/speckit-analyze` on 2026-12-21.** Each is decided before the task named:
-  - Taring at "Start", and the start of an espresso when the scale tares by itself: before T067. Principle V
-    of the constitution may need an amendment, and screens.md then says where the screen shows a tare.
   - How trouble sounds in sensor mode, which uses no words (`NotTared`, `ScaleBack`), and the phrase for a
     scale that comes back at zero, in both modes: before T020.
   - The list of every permission the app declares, approved once: before T030.

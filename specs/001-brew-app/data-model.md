@@ -24,7 +24,7 @@ How coffee is made: a way of brewing, or one espresso machine.
 - `name`: required, up to 60 characters.
 - `kind`: `ESPRESSO` or `POUR`.
 - `timerStart`: `ON_TOUCH` (default for espresso) or `ON_FIRST_WATER` (default for pour). The person
-  can change it (FR-045).
+  can change it (FR-045). When the scale runs its own timer, the app follows that time (FR-046).
 - `afterStopMg`: how much still falls after stopping. Starts at 0. Never negative.
 - `afterStopMeasuredMg`: the last measured values, newest first, at most 5. They feed the proposal of
   FR-017 and are never applied by themselves.

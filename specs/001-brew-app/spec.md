@@ -65,6 +65,9 @@ sections named for the specification.
   touches "Tare".
 - Q: Must it be easy to add another language later? → A: Yes, that is important. A new language enters with
   its texts and, when there is one, its voice, without changing the app's code.
+- Q: Does the app tare at "Start"? → A: Only when the scale is not at zero. Some scales, such as the Lunar,
+  already tare by themselves for espresso, and the app then follows the scale. In espresso there is no
+  "go", and the time is the scale's own when the scale counts it.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -349,6 +352,7 @@ lost.
 - **A scale that comes back zeroed** after dropping, with the vessel on it: the app says so, suspends the
   target alerts and waits for the person to choose how to go on.
 - **The scale's own buttons:** taring, starting and stopping with them counts the same as in the app.
+  A scale that tares or starts its time by itself counts the same too.
 
 **Weight and pouring**
 
@@ -409,8 +413,9 @@ lost.
 - **FR-005**: With no new weight for up to 2 seconds, the app MUST say on screen and by sound that there is
   no scale. A stale weight MUST NOT look current.
 - **FR-006**: The app MUST be able to tare and to start, stop and reset the time, and follow when that is
-  done with the scale's own buttons. What a scale cannot do on command, the app does itself (taring by
-  subtracting the weight, keeping its own time) and says so before the brew.
+  done with the scale's own buttons or by the scale itself, in its automatic modes. What a scale cannot do
+  on command, the app does itself (taring by subtracting the weight, keeping its own time) and says so
+  before the brew.
 - **FR-007**: The weight MUST appear as the scale sent it, at its resolution.
 
 **Brew screen**

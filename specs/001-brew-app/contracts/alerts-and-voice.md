@@ -21,9 +21,9 @@ A phrase is a key, not a text. Each language has its own words for it, written n
   "slower", "faster"; in Portuguese "para", "troca", "vai", "mais devagar", "mais rápido". The
   English ones wait for a native speaker's review.
 - `NoScale`, `ScaleBack`, `Tared`, `NotTared`.
-  - `Tared` is said when the person touches "Tare" and the zero is confirmed. When the app tares by
-    itself, at "Start" and at a vessel change, what is heard is `Go`, and the screen shows that it
-    tared (R10).
+  - `Tared` is said when the person touches "Tare" and the zero is confirmed. When the app tares, at
+    "Start" and at a vessel change, what is heard is `Go`, and the screen shows that it tared (R10).
+    In espresso there is no `Go`: the screen alone shows the tare.
   - `NotTared` is said when the app could not tare by itself.
 - `Number(n)`, from 0 to 2000: the number on its own, for the target and for spoken numbers.
 - `Grams(n)`, from 0 to 2000: the number with its unit, for results.
@@ -128,8 +128,8 @@ Rules for the clips, checked by the script that builds the pack:
 - `Stop`: the word **STOP** in place of the step line.
 - Beeps: the bar filling up to the mark of the alert point.
 - `Slower`, `Faster`, `Switch`, `Go`: the word on the step line.
-- A tare, by the app or by the person: "Tared" on the step line. `NotTared`: its words, with the
-  "Tare" button.
+- A tare, by the app or by the person: "Tared" on the step line. When `Go` follows it, the line
+  reads "Tared. Go". `NotTared`: its words, with the "Tare" button.
 - `NoScale`: "No scale" in place of the weight. The last number is never left frozen.
 
 ## With a screen reader on (FR-057)
@@ -151,5 +151,6 @@ Rules for the clips, checked by the script that builds the pack:
   numbers never use `GramsTenths`.
 - A missing pack: the phone's voice is used and the notice comes before the brew.
 - Every sound has its equivalent on screen.
-- A tare by the app is heard as `Go` alone; a tare by the person's touch is heard as `Tared`.
+- A tare by the app is heard as `Go` alone, and in espresso it is silent and shown; a tare by the
+  person's touch is heard as `Tared`.
 - On the phone: the delay goal, music lowered and restored, a call, each output.

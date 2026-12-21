@@ -2,7 +2,7 @@
 
 **Branch**: `001-brew-app` | **Date**: 2026-12-20 | **Spec**: [spec.md](spec.md)
 
-**Input**: [spec.md](spec.md), the [constitution](../../.specify/memory/constitution.md) 1.1.0, the
+**Input**: [spec.md](spec.md), the [constitution](../../.specify/memory/constitution.md) 1.1.1, the
 technical sections of `app-balanca-acaia.md` as suggestions, and, from `references.md`, "PWA or
 app?", "Scales and weight sources", "Visual direction" and "Proofs before building on top".
 
@@ -80,8 +80,8 @@ in Brazilian Portuguese and English.
   illustrations in one style, and the owner choosing on a comparison page on their own phone (R17,
   R19).
 - **V. Easy to use, no hand-holding** ✅ Everything that must be asked is asked before the brew; the
-  alert mode is one touch away; double touches count as one; taring by itself only at "Start" and at
-  a planned vessel change ([brew-engine.md](contracts/brew-engine.md)).
+  alert mode is one touch away; double touches count as one; a tare at "Start", by the person's
+  touch, and by itself only at a planned vessel change ([brew-engine.md](contracts/brew-engine.md)).
 - **VI. Short, human, timely voice** ✅ Whole recorded phrases in both languages; "stop" cuts
   anything; a late number is dropped; the fallback is announced before the brew
   ([alerts-and-voice.md](contracts/alerts-and-voice.md)).
@@ -121,7 +121,7 @@ No violations. Research can proceed.
 specs/001-brew-app/
 ├── spec.md
 ├── plan.md                  # this file
-├── research.md              # decisions R1 to R25, proofs P1 to P7
+├── research.md              # decisions R1 to R26, proofs P1 to P7
 ├── data-model.md
 ├── quickstart.md            # validation from end to end
 ├── contracts/
@@ -221,8 +221,9 @@ Re-checked with the data model and the contracts written:
 
 - **I to IV:** the rules the tests enforce on every screen are listed in
   [screens.md](contracts/screens.md), including contrast, the dark theme's rule and the tokens. ✅
-- **V:** the engine can tare by itself in exactly two places, and every question has a place before
-  the brew ([brew-engine.md](contracts/brew-engine.md)). ✅
+- **V:** the engine tares in exactly two places, at "Start" by the person's touch and by itself at
+  a planned vessel change, and every question has a place before the brew
+  ([brew-engine.md](contracts/brew-engine.md)). ✅
 - **VI:** priority and lateness are rules with tests, and a test fails if a phrase is missing from a
   voice pack ([alerts-and-voice.md](contracts/alerts-and-voice.md)). ✅
 - **VII:** the formula of the alert is the spec's, with the spec's own numbers as test cases; bumps
@@ -241,6 +242,9 @@ on 2026-12-21. The answer is R25 in [research.md](research.md), and the spec and
 it.
 
 No violations after design.
+
+Checked again on 2026-12-21, after `/speckit-analyze` and against constitution 1.1.1, which changed
+principle V: the contracts and the tasks follow it.
 
 ## Complexity Tracking
 

@@ -36,12 +36,16 @@ Everything that must be said or asked happens here, never later (FR-014):
 
 ## Starting
 
-- "Start" is the person's own touch. The engine tares with the weight stable and confirms the zero.
-  If the scale is already at zero, it does not tare again.
-- With the zero confirmed, it says "go" and waits for water. The screen shows that it tared, and no
-  other word is said for the tare (R10).
+- "Start" is the person's own touch. If the scale is not at zero, the engine tares with the weight
+  stable and confirms the zero. If it is already at zero, as when the scale tared by itself (R26),
+  the engine sends no tare.
+- **A pour**: with the zero confirmed, the engine says "go" and waits for water. The screen shows
+  that it tared, and no other word is said for the tare (R10).
+- **Espresso**: there is no "go". If coffee falls before the zero is confirmed, the engine subtracts
+  the stable weight it saw at "Start" and carries on, and the screen shows that it tared.
 - The time starts at the touch for a method set to `ON_TOUCH`, and at the first rising sample for
-  `ON_FIRST_WATER`.
+  `ON_FIRST_WATER`. When the scale runs its own timer, the engine follows the scale's time instead
+  (FR-046).
 
 ## A pour
 
@@ -81,7 +85,7 @@ Everything that must be said or asked happens here, never later (FR-014):
 5. If water falls before the zero is confirmed, it says it did not tare, the screen shows "Tare", and
    the step's alerts wait.
 
-The engine tares by itself only here and at "Start".
+The engine tares by itself only here. At "Start" it tares by the person's touch (principle V).
 
 ## Touches and the scale's own buttons
 
@@ -91,6 +95,8 @@ The engine tares by itself only here and at "Start".
   scale. With the zero confirmed, the engine asks for the word "tared".
 - Taring, starting and stopping with the scale's buttons count the same as in the app (FR-006), when
   the scale reports them.
+- So does a tare or a timer that the scale starts or stops by itself, in its automatic modes (R26).
+  The engine follows it and never treats it as trouble.
 - Two touches less than 0.4 s apart count as one.
 - Switching the alert mode takes effect at the next request for sound (SC-018).
 
@@ -99,9 +105,10 @@ The engine tares by itself only here and at "Start".
 - **Vessel removed mid-step**: the negative weight is shown as it is. No alert and no end of step.
 - **No scale**: the time and the step carry on. Alerts that need the weight wait. When the scale is
   back and its weight is not below the last one by more than 2 g, the brew continues.
-- **Scale back at zero** while the last weight was above 5 g: the engine suspends the target alerts
-  and says so. The person chooses "Continue from 104.0 g", and the app adds that weight from then on,
-  or "End".
+- **Scale back at zero after a drop**, while the last weight was above 5 g: the engine suspends the
+  target alerts and says so. The person chooses "Continue from 104.0 g", and the app adds that
+  weight from then on, or "End". A scale that goes to zero without a drop has tared: see the tare
+  ledger.
 - **Target already passed**: "stop" at once, and the screen says by how much.
 - **Storage full**: the brew carries on, and the screen says it will not be saved.
 
@@ -116,7 +123,8 @@ The engine tares by itself only here and at "Start".
 4. A flow that falls slowly never stops the time.
 5. **Dripping** ends when the weight has not risen by 0.1 g for 2 s, or after 15 s. That weight is the
    final one.
-6. When the scale runs its own automatic timer, the engine follows the scale's time.
+6. When the scale runs its own automatic timer, the engine follows the scale's time, in its start
+   and in its stop (R26).
 
 ## What still falls (FR-017)
 
@@ -156,3 +164,6 @@ The engine tares by itself only here and at "Start".
 - A double touch on "Next step" skips one step, not two.
 - A tare by the engine is confirmed by "go" alone and shown on screen; one by the person's touch gets
   the word.
+- "Start" with the scale already at zero sends no tare. Espresso gets no "go", and carries on by
+  subtraction when coffee falls before the zero is confirmed.
+- A tare and a timer started by the scale are followed, and are not trouble.
