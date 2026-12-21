@@ -22,6 +22,9 @@ Read these first. They say what the app is, for whom, and how it will be built. 
 
 - `ed00eab` Spec Kit is set up: the commands that lead from the constitution to the tasks.
 - `f5d826f` The working rules in `CLAUDE.md`, the commit review and this guide.
+- `5bcff38` The licence, added the day the repository became public: the text of GPL-3.0, the permission
+  for app stores and the notice of other people's files. It shows a task done ahead of its phase and
+  marked as done in the task list.
 
 **What the app is**
 
