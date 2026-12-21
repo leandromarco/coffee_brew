@@ -121,7 +121,7 @@ P7). The proof pages are plain, and they live only in the debug build.
 - [ ] T013 🔒 Write the first voice script in `tools/voice/make_samples.py`, with the ten brew phrases of
   SC-013 written natively in `tools/voice/phrases/en.toml` and `tools/voice/phrases/pt-BR.toml`. It renders
   them with each candidate of R13. Install the voice tools only after the owner's yes (R24), note how long
-  the rendering takes, and start `docs/licences.md` with each candidate's licence and source.
+  the rendering takes, and write each candidate's licence and source in `docs/licences.md`.
 - [ ] T014 🔒 Run proof P4 with `debug/…/proofs/VoiceCompareScreen.kt`, which plays the candidates without
   their names: the owner rates the ten phrases of each Portuguese voice, and the English ones wait for a
   native speaker (R24). Record the chosen voices, or the fallback, in `specs/001-brew-app/proofs.md` and in
@@ -269,9 +269,10 @@ the screen checks, and the sound with its voice packs.
 - [ ] T044 Build the first settings screens in `androidApp/…/ui/screens/settings/`: `SettingsScreen.kt`,
   which lists only the screens that already exist, `TextAndThemeScreen.kt` (FR-058, FR-059) and
   `LanguageScreen.kt` (FR-029). With tests through the screen checks.
-- [ ] T045 [P] Add `LICENSE`, with the text of GPL-3.0, and `LICENSE-EXCEPTION.md`, with the additional
+- [X] T045 [P] Add `LICENSE`, with the text of GPL-3.0, and `LICENSE-EXCEPTION.md`, with the additional
   permission for app stores under section 7, written for this project and marked as a draft until T139
-  (R22).
+  (R22). Start `docs/licences.md` with the notice of the Spec Kit files kept in the repository. Done on
+  2026-12-21, ahead of its phase, because the repository became public that day.
 - [ ] T046 Run the accessibility reviewer on the frame, the components and the settings screens, under
   `androidApp/…/ui/components/` and `androidApp/…/ui/screens/settings/`, and fix every finding.
 - [ ] T047 🔒 Hold the phone session for the foundation, recorded in

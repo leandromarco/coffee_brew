@@ -187,7 +187,7 @@ design/illustrations/                # SVG sources
 docs/
 ├── building.md                      # what to install, and how to build and test
 ├── protocol-sources.md              # where every protocol message came from
-└── licences.md                      # the licence of everything built in
+└── licences.md                      # the licence of everything that comes from others
 .claude/agents/accessibility-reviewer.md
 LICENSE                              # GPL-3.0
 LICENSE-EXCEPTION.md                 # additional permission for app stores
