@@ -54,7 +54,8 @@ over USB. No emulator (R20).
 - GPL-3.0 with a store exception; only free, compatible licences built in; no code from GPL or AGPL
   projects.
 - Text contrast of 7:1 in both themes; every function usable with the screen reader.
-- Built on a computer with 7.7 GB of memory and a CPU without AVX2, without an emulator.
+- Built from the command line on the owner's Precision (R4), without an emulator. The build's
+  settings stay modest, so a smaller computer can build it too.
 - No screen reader in the owner's desktop session.
 
 **Scale/Scope**: one person per phone; some dozens of recipes and vessels and a few thousand brews;

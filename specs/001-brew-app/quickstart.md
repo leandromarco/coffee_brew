@@ -12,7 +12,8 @@ and the project-skeleton task copies them into `CLAUDE.md`.
   the build tools ([research.md](research.md), R4). No Android Studio and no emulator.
 - The phone connected by USB, with USB debugging on.
 - No account and no internet, after the first download of the dependencies.
-- On this computer, look at `free -h` before a build, and stop the build daemons after it.
+- On a computer with little memory, look at `free -h` before a build, and stop the build daemons
+  after it. The owner's build machine needs neither (R4).
 
 ```bash
 ./gradlew --version        # the wrapper downloads Gradle the first time

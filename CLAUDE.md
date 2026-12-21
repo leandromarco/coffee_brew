@@ -28,9 +28,11 @@ blind and low-vision people. "Coffee Brew" is a working name.
 - Write each step's tests with its code, without network and without real data.
 - **NEVER start Orca, or any other screen reader, in the owner's desktop session.** On 2026-12-15 it
   crashed GNOME Shell. Screen-reader tests run on the phone.
-- **This computer:**
-  - 7.7 GB of memory, a CPU without AVX2, and no Android SDK yet.
-  - Check `free -h` before heavy work.
+- **Computers:**
+  - **Building and testing** happen on the owner's Precision: a 12th-generation Intel Core i7, 64 GB of
+    memory and an NVIDIA RTX A1000. Task T001 records its exact model, its system and what is installed.
+  - **The older computer**, where the documents were written, has 7.7 GB of memory, a CPU without AVX2
+    and no Android SDK. Do not build there, and check `free -h` before any heavy work on it.
   - Test on the real phone, not an emulator.
 - **Secrets** never appear in the repository, logs, tool output, error messages or commits.
 - **Recorded packets** carry no personal data, no keys and no Bluetooth addresses of scales.

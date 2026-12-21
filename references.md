@@ -314,6 +314,10 @@ The git history goes with it, so decide before the first commit:
 Suggestion: no emulator, testing directly on the phone. The Android tools are not installed yet, and the
 owner is asked before anything is installed.
 
+*Decided on 2026-12-21: the app is built and tested on the owner's Precision, with a 12th-generation Intel
+Core i7, 64 GB of memory and an NVIDIA RTX A1000. The limits above belong to the older computer, where the
+documents were written.*
+
 ## Commands for the next stages
 
 Spec Kit is already set up in this folder. Paste one at a time.

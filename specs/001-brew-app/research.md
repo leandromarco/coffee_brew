@@ -50,7 +50,7 @@ owner's ear and eye.
   by the compiler, not by discipline. A camera source later is one more implementation of the same
   weight-source interface.
 - **Wiring**: one hand-written `AppContainer`. No annotation processors, which keeps the build light
-  on this computer (R4).
+  on any computer (R4).
 - **To prove** (P7 in R23): that the Android app consumes the JVM target of `shared` under the
   current Android Gradle plugin. Fallback: add an Android target to `shared` with the plugin
   `com.android.kotlin.multiplatform.library`.
@@ -77,20 +77,27 @@ owner's ear and eye.
 - **Not checked**: whether Robolectric already simulates API 37. If not, screen tests run at the
   newest level it supports.
 
-## R4. Building on this computer
+## R4. Where and how the app is built
 
 - **Decision**: no Android Studio and no emulator. The build runs from the command line with the
   Gradle wrapper, and the app is tested on the phone over USB.
-- **Needs installing** (owner's yes first, R24): a full JDK 21 (only the runtime is installed, without
-  the compiler) and Android's command-line tools with `platform-tools`, the API 37 platform and the
-  build tools. About 4 GB of disk with Gradle's caches, by estimate.
-- **Memory** (7.7 GB, about 5 GB free): Gradle limited to 2 GB and the Kotlin compiler to 1.5 GB, at
-  most two workers, no parallel projects, and daemons stopped after a run. `free -h` is checked
-  before a build, as CLAUDE.md says.
+- **The build machine** (decided by the owner on 2026-12-21): the owner's Precision, with a
+  12th-generation Intel Core i7, 64 GB of memory and an NVIDIA RTX A1000. The first task records its
+  exact model, its system and what is already installed. The older computer, where these documents
+  were written, has 7.7 GB of memory and a CPU without AVX2, and is not used to build.
+- **Needs installing** (owner's yes first, R24), unless the build machine already has it: a full
+  JDK 21 and Android's command-line tools with `platform-tools`, the API 37 platform and the build
+  tools. About 4 GB of disk with Gradle's caches, by estimate.
+- **Memory**: the build machine needs no special limit. `gradle.properties` still keeps modest
+  values (starting point: 4 GB for Gradle), so that anyone can build on a smaller computer
+  (principle VIII).
 - **Network**: only to download dependencies once. After that, tests run with `--offline`.
-- **To prove** (P7): that Robolectric and Roborazzi run on this CPU, which has no AVX2.
-- **Alternatives considered**: Android Studio (asks for 8 GB, or 16 GB with the emulator); building
-  in the cloud (possible later for releases, not needed to develop).
+- **To prove** (P7): that the empty project builds and its tests run on the build machine, with
+  Robolectric and Roborazzi, and how long they take.
+- **Alternatives considered**: Android Studio and the emulator (possible on the build machine, but
+  what matters most here, which is Bluetooth, delay, brightness and TalkBack, exists only on the
+  real phone; they can be added later if the owner wants); building in the cloud (possible later for
+  releases, not needed to develop).
 
 ## R5. Bluetooth transport
 
@@ -184,6 +191,10 @@ owner's ear and eye.
   step does not move the next (story 4, scenario 6).
 - **Taring by itself** happens only at a vessel change planned in the recipe, with the weight
   stable, and "go" is said only after the zero is confirmed (FR-043).
+- **Confirming a tare** (answered by the owner on 2026-12-21): when the app tares by itself, the
+  screen shows that it tared, and what is heard is "go", which is never said without the zero
+  confirmed. The word for "tared" is spoken when the person touches "Tare". Speech stays minimal
+  (principle VI), and the person still learns of every tare (principle V).
 - **A scale that cannot tare or time on command**: the app subtracts the weight and keeps its own
   time, through the same interface, and says so before the brew (FR-006).
 - **Rules and tests**: [brew-engine.md](contracts/brew-engine.md).
@@ -191,10 +202,6 @@ owner's ear and eye.
 ## R11. Espresso: when it ends and how much still falls
 
 - **Decision**: the time stops at the person's touch, in the app or on the scale. With no touch, it
-- **Confirming a tare** (answered by the owner on 2026-12-21): when the app tares by itself, the
-  screen shows that it tared, and what is heard is "go", which is never said without the zero
-  confirmed. The word for "tared" is spoken when the person touches "Tare". Speech stays minimal
-  (principle VI), and the person still learns of every tare (principle V).
   stops when the flow falls sharply (starting point: below a quarter of its recent level within one
   second, and staying there). A slow, steady flow never stops it. The final weight is taken when the
   coffee stops dripping.
@@ -253,8 +260,8 @@ owner's ear and eye.
 - **Where the packs live**: in the repository, one file per voice, replaced only when the phrases or
   the voice change. If the repository grows past about 300 MB, they move to a repository of their
   own.
-- **To prove** (P4): that the generation tools run on this computer without AVX2. If not, the script
-  runs on any other machine, since it is in the repository.
+- **To prove** (P4): that the generation tools run on the build machine, and how long a whole pack
+  takes there. The script is in the repository, so it can run on any other machine too.
 
 ## R14. The app's voice and the screen reader
 
@@ -299,7 +306,7 @@ owner's ear and eye.
 - **A brew's measurements** are stored compactly with the brew. Five minutes at ten samples per
   second is about 3,000 samples.
 - **Alternatives considered**: Room (also multiplatform now, but needs an annotation processor, which
-  weighs on this computer's build); plain JSON files for everything (history queries and undo get
+  weighs on the build); plain JSON files for everything (history queries and undo get
   fragile).
 
 ## R17. Interface and the single visual system
@@ -408,7 +415,7 @@ decisions named.
   each. May change R13.
 - **P5. Screen reader.** A brew with TalkBack on. May change R14.
 - **P6. Background.** A brew under another app and with the screen locked. May change R15.
-- **P7. Build.** The empty project builds and tests on this computer, within its memory. May change
+- **P7. Build.** The empty project builds and its tests run on the build machine of R4. May change
   R2 and R4.
 
 The recorder and the delay meter stay in the debug build after the proofs, because testers need them
