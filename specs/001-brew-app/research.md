@@ -191,6 +191,10 @@ owner's ear and eye.
 ## R11. Espresso: when it ends and how much still falls
 
 - **Decision**: the time stops at the person's touch, in the app or on the scale. With no touch, it
+- **Confirming a tare** (answered by the owner on 2026-12-21): when the app tares by itself, the
+  screen shows that it tared, and what is heard is "go", which is never said without the zero
+  confirmed. The word for "tared" is spoken when the person touches "Tare". Speech stays minimal
+  (principle VI), and the person still learns of every tare (principle V).
   stops when the flow falls sharply (starting point: below a quarter of its recent level within one
   second, and staying there). A slow, steady flow never stops it. The final weight is taken when the
   coffee stops dripping.

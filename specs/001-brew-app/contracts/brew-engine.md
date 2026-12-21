@@ -38,7 +38,8 @@ Everything that must be said or asked happens here, never later (FR-014):
 
 - "Start" is the person's own touch. The engine tares with the weight stable and confirms the zero.
   If the scale is already at zero, it does not tare again.
-- With the zero confirmed, it says "go" and waits for water.
+- With the zero confirmed, it says "go" and waits for water. The screen shows that it tared, and no
+  other word is said for the tare (R10).
 - The time starts at the touch for a method set to `ON_TOUCH`, and at the first rising sample for
   `ON_FIRST_WATER`.
 
@@ -76,7 +77,7 @@ Everything that must be said or asked happens here, never later (FR-014):
 2. It waits for the weight to leave its stable value by more than 5 g and become stable again.
 3. It tares, or subtracts the weight if the scale cannot tare.
 4. With the zero confirmed (within 0.2 g, inside 2 s), and the pause over if there is one, it says
-   "go". The targets start again from zero.
+   "go". The targets start again from zero, and the screen shows that it tared.
 5. If water falls before the zero is confirmed, it says it did not tare, the screen shows "Tare", and
    the step's alerts wait.
 
@@ -87,7 +88,7 @@ The engine tares by itself only here and at "Start".
 - "Next step" ends the present step at once.
 - "Stop" ends the brew. If steps remain, the brew is saved as interrupted.
 - "Tare" tares now. The present target becomes what was left of it, so the numbers still match the
-  scale.
+  scale. With the zero confirmed, the engine asks for the word "tared".
 - Taring, starting and stopping with the scale's buttons count the same as in the app (FR-006), when
   the scale reports them.
 - Two touches less than 0.4 s apart count as one.
@@ -153,3 +154,5 @@ The engine tares by itself only here and at "Start".
 - The tare ledger: tared by the app, by the scale's button, inferred, and not tared.
 - Closing and reopening mid-brew: same step, time continued.
 - A double touch on "Next step" skips one step, not two.
+- A tare by the engine is confirmed by "go" alone and shown on screen; one by the person's touch gets
+  the word.

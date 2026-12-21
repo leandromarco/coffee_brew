@@ -60,6 +60,9 @@ sections named for the specification.
   decimals. A weight the person asks for or saves ("Listen", the final weight, a vessel, the drink) is
   spoken with one decimal below 100 g ("eighteen point three grams") and without decimals from 100 g up.
   The screen always shows the exact value.
+- Q: When the app tares by itself, does it say so aloud? → A: The screen shows that it tared, and what is
+  heard is "go", said only after the zero is confirmed. The word for "tared" is spoken when the person
+  touches "Tare".
 
 ## User Scenarios & Testing *(mandatory)*
 

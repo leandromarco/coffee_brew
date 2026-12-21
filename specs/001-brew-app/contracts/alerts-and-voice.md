@@ -9,7 +9,8 @@ it sounds) | **Research**: R9, R12, R13, R14 | **Principles**: VI and VII of the
 - **Spoken**: short words and numbers, no beeps.
 - **Sensor**: beeps that speed up into a continuous tone, and a sound of its own for each of
   "switch", "go", "slower" and "faster". No words during the brew.
-- In both modes, the final weight and time are spoken at the end (FR-025), and "Listen" speaks.
+- In both modes, the final weight and time are spoken at the end (FR-025), and "Listen" and "Tare"
+  answer the person's touch with words.
 - The app remembers the last mode. On first use it is spoken.
 
 ## Phrases
@@ -20,6 +21,10 @@ A phrase is a key, not a text. Each language has its own words for it, written n
   "slower", "faster"; in Portuguese "para", "troca", "vai", "mais devagar", "mais rápido". The
   English ones wait for a native speaker's review.
 - `NoScale`, `ScaleBack`, `Tared`, `NotTared`.
+  - `Tared` is said when the person touches "Tare" and the zero is confirmed. When the app tares by
+    itself, at "Start" and at a vessel change, what is heard is `Go`, and the screen shows that it
+    tared (R10).
+  - `NotTared` is said when the app could not tare by itself.
 - `Number(n)`, from 0 to 2000: the number on its own, for the target and for spoken numbers.
 - `Grams(n)`, from 0 to 2000: the number with its unit, for results.
 - `GramsTenths(t)`, from 0.1 to 99.9 g where the tenth is not zero: the weight with one decimal and
@@ -123,6 +128,8 @@ Rules for the clips, checked by the script that builds the pack:
 - `Stop`: the word **STOP** in place of the step line.
 - Beeps: the bar filling up to the mark of the alert point.
 - `Slower`, `Faster`, `Switch`, `Go`: the word on the step line.
+- A tare, by the app or by the person: "Tared" on the step line. `NotTared`: its words, with the
+  "Tare" button.
 - `NoScale`: "No scale" in place of the weight. The last number is never left frozen.
 
 ## With a screen reader on (FR-057)
@@ -144,4 +151,5 @@ Rules for the clips, checked by the script that builds the pack:
   numbers never use `GramsTenths`.
 - A missing pack: the phone's voice is used and the notice comes before the brew.
 - Every sound has its equivalent on screen.
+- A tare by the app is heard as `Go` alone; a tare by the person's touch is heard as `Tared`.
 - On the phone: the delay goal, music lowered and restored, a call, each output.
