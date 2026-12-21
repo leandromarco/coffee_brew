@@ -131,7 +131,8 @@ specs/001-brew-app/
 │   ├── alerts-and-voice.md  # modes, phrases, priority, voice packs
 │   ├── screens.md           # visual system, map, brew screen, rules tested
 │   └── backup-file.md       # the copy in a file
-├── checklists/requirements.md
+├── checklists/              # requirements.md, and the ones the tasks create
+├── proofs.md                # scripts and measurements of the proofs, created by the tasks
 ├── study-guide.md           # the commits by subject, updated at the end of each phase
 └── tasks.md                 # created by /speckit-tasks
 ```
@@ -184,6 +185,7 @@ tools/
 └── packets/                         # scrub and check recordings
 design/illustrations/                # SVG sources
 docs/
+├── building.md                      # what to install, and how to build and test
 ├── protocol-sources.md              # where every protocol message came from
 └── licences.md                      # the licence of everything built in
 .claude/agents/accessibility-reviewer.md
