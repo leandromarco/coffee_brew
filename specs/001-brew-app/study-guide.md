@@ -45,3 +45,20 @@ Read these first. They say what the app is, for whom, and how it will be built. 
 - `57e0597` The build machine changes. It shows which documents a fact like this touches.
 - `2fd33ac` The tasks: 146 steps in 11 phases, with the proofs on the real phone first and the accessibility
   tests inside each feature.
+
+**What the analysis changed**
+
+`/speckit-analyze` compares the spec, the plan, the contracts and the tasks with the constitution, and
+changes nothing by itself. These commits are what came out of it, one decision in each.
+
+- `6358c5a` The corrections that needed no decision, and the languages: a new language enters with its
+  texts, without changing the code. Compare `Settings.language` before and after in `data-model.md`.
+- `b039e1e` An amendment to the constitution, from 1.1.0 to 1.1.1. A fact about a real scale, which tares
+  by itself, showed that a principle said more than was meant. The principle changes first, with its
+  reason, and then every document that depends on it. Research R26 holds what the makers' manuals say.
+- `f04315b` Trouble in sensor mode: a rule with an exception, and why the exception is the simpler thing for
+  the person. One new phrase and one sound renamed, followed through the contracts and the tasks.
+- `fa85fcd` Every permission in one list, approved once. It shows how an open doubt is kept honest: the
+  list says what a proof on the phone still has to confirm.
+- `1a7d1c7` A principle that had no place where it applied gets two, each with its test.
+- `7235e50` The application identifier, chosen before the first build because it cannot change later.
