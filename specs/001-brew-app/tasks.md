@@ -572,7 +572,9 @@ story 4, which needs a recipe to follow.
 - [ ] T093 [P] [US5] Validate a recipe in `shared/…/core/recipe/RecipeValidation.kt`: one without steps,
   with a zero or negative amount, or above what the scale holds is refused, with the reason; steps that do
   not add up to the total give the difference, and the person fixes it or saves as it is (FR-037; story 5,
-  scenario 4). With tests.
+  scenario 4). Find names in `shared/…/core/recipe/NameMatch.kt`, as screens.md "Finding by name": any word
+  typed that begins a word of the name, whatever the capitals and accents, with no word of any language in
+  the rule (principles V and VIII). With tests for both.
 - [ ] T094 [P] [US5] Compute equal pours in `shared/…/core/recipe/EqualPours.kt` and the targets in
   `shared/…/core/recipe/Targets.kt`, as calculations.md "Equal pours" and "Targets" (FR-036, FR-042). With
   tests on the spec's numbers: five steps of 50 g with targets from 100 to 300 g, and three pours shown as
@@ -583,21 +585,25 @@ story 4, which needs a recipe to follow.
   into `docs/licences.md`. `test/…/ui/IllustrationsTest.kt` checks that each ready-made method has its own.
 - [ ] T096 [US5] Build "Methods" and "Edit method" in `androidApp/…/ui/screens/methods/MethodsScreen.kt` and
   `androidApp/…/ui/screens/methods/EditMethodScreen.kt`: registered one question per screen, as screens.md
-  "Registration in steps": the name, the kind, when the time starts, what still falls and the illustration
-  (data-model.md → `Method.illustration`); create, edit, copy and delete with undo, saying how many recipes
-  use a method before it is deleted, and those recipes keep working (FR-032). Each machine keeps its own
-  "what still falls" (story 5, scenario 6). An illustration is decorative for the screen reader: the name
-  beside it is what is read (story 8, scenario 4). With tests, including story 5, scenario 7.
+  "Registration in steps": the name, with the methods that already exist listed under it as it is typed, the
+  kind, when the time starts, what still falls and the illustration (data-model.md → `Method.illustration`);
+  create, edit, copy and delete with undo, saying how many recipes use a method before it is deleted, and
+  those recipes keep working (FR-032). Each machine keeps its own "what still falls" (story 5, scenario 6).
+  An illustration is decorative for the screen reader: the name beside it is what is read (story 8, scenario
+  4). With tests, including story 5, scenario 7.
 - [ ] T097 [US5] Build "Recipes" and "Recipe" in `androidApp/…/ui/screens/recipes/RecipesScreen.kt` and
-  `androidApp/…/ui/screens/recipes/RecipeScreen.kt`: the list, with "Methods" one touch away and what to do
-  when it is empty; one recipe with "Edit", "Copy" and "Delete"; and "Undo" in the deleted item's place
-  until the person leaves. A very long name wraps (edge cases "A very long recipe name" and "Empty list").
-  With tests.
+  `androidApp/…/ui/screens/recipes/RecipeScreen.kt`: the list, with "Methods" one touch away, what to do
+  when it is empty, and "Find" above it when there are more than 7 recipes, which narrows the list by T093's
+  rule, says how many were found and, when none is, offers to clear the field (edge case "A long list of
+  recipes"); one recipe with "Edit", "Copy" and "Delete"; and "Undo" in the deleted item's place until the
+  person leaves. A very long name wraps (edge cases "A very long recipe name" and "Empty list"). With tests.
 - [ ] T098 [US5] Build the registration in steps in
   `androidApp/…/ui/screens/recipes/editor/RecipeEditor.kt`, as screens.md "Registration in steps": one
-  question per screen with "Step N of M", "Previous" keeping what was typed, the "equal pours" shortcut, and
-  a review of everything before "Save", with the difference when the steps do not add up (FR-033, FR-034,
-  FR-035, FR-037). With tests for story 5, scenarios 1 to 4.
+  question per screen with "Step N of M", "Previous" keeping what was typed, the recipes that already exist
+  listed under the name as it is typed, one touch opening one of them (edge case "A name like one that
+  already exists"), the "equal pours" shortcut, and a review of everything before "Save", with the
+  difference when the steps do not add up (FR-033, FR-034, FR-035, FR-037). With tests for story 5,
+  scenarios 1 to 4.
 - [ ] T099 [US5] Run the accessibility reviewer on this story's screens, under
   `androidApp/…/ui/screens/methods/` and `androidApp/…/ui/screens/recipes/`, and fix every finding.
 - [ ] T100 [US8] 🔒 Hold the phone session for story 5, recorded in
@@ -705,10 +711,10 @@ app's drink weight with the scale's reading minus the carafe's weight.
   button, inferred, and not tared (story 6, scenario 4).
 - [ ] T116 [US6] Build "Vessels" and "Edit vessel" in `androidApp/…/ui/screens/vessels/VesselsScreen.kt` and
   `androidApp/…/ui/screens/vessels/EditVesselScreen.kt`: one question per screen, as screens.md
-  "Registration in steps": the name, typed or dictated with the phone's keyboard; then "Save weight" from a
-  stable reading, or the weight typed on the numeric keyboard; the saved weight shown in a big number and
-  spoken by the rule for the ear; and the request to weigh it dry (FR-049; story 6, scenario 1; edge case
-  "Wet vessel"). With tests.
+  "Registration in steps": the name, typed or dictated with the phone's keyboard, with the vessels that
+  already exist listed under it as it is typed; then "Save weight" from a stable reading, or the weight
+  typed on the numeric keyboard; the saved weight shown in a big number and spoken by the rule for the ear;
+  and the request to weigh it dry (FR-049; story 6, scenario 1; edge case "Wet vessel"). With tests.
 - [ ] T117 [US6] Build "Drink weight" in `androidApp/…/ui/screens/drink/DrinkWeightScreen.kt`, one touch
   away from "Brew result": the vessel, the reading and the drink's weight in a big number, spoken (FR-050;
   story 6, scenario 2). A recipe may name its vessel, asked in the registration and used without a question
@@ -925,5 +931,4 @@ for every task" says.
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
 - A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
 - **Open with the owner, from `/speckit-analyze` on 2026-12-21.** Each is decided before the task named:
-  - Where "recognition over recall" of principle V applies: before T097.
   - The application identifier, since changing it later erases what is on the phone: before T006.

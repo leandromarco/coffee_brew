@@ -72,6 +72,9 @@ sections named for the specification.
   then the notice in words. Trouble is rare and asks the person to act, so a code of sounds would be hard
   to remember. The brew's alerts stay without words. A scale that comes back at zero is said as "scale
   zeroed", in both modes.
+- Q: Where is what already exists suggested from a word of its name? → A: In two places. When the name of
+  a recipe, a method or a vessel is typed, the ones that already exist with a word in common are shown.
+  And the list of recipes has a "Find" field once it has more than 7 recipes.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -392,6 +395,10 @@ lost.
 - **Two touches in a row by mistake** (less than 0.4 second apart) count as one.
 - **App closed or phone restarted** mid-brew: on opening, it offers to continue or end the brew.
 - **A very long recipe name:** the line wraps, without cutting or horizontal scrolling.
+- **A name like one that already exists:** the app shows the ones that exist while the name is typed, and
+  does not stop the person from keeping the new one.
+- **A long list of recipes:** above 7 recipes, the list has a "Find" field that finds by any word of the
+  name, whatever the capitals and accents.
 - **A recipe without steps, with a zero or negative target, or above what the scale can hold:** refused,
   with the reason.
 - **Device storage full:** the brew carries on, and the app says it will not be saved.

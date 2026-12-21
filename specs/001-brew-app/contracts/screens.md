@@ -60,8 +60,9 @@ and landscape, and both themes (FR-063).
   "Weigh the drink"; "Done".
 - **Drink weight**: the vessel, the reading and the drink's weight in a big number, spoken (story 6).
 - **Weigh**: plain weighing, with "Tare", "Listen", the time, and "Set a target".
-- **Recipes**, **Recipe** and **Edit recipe**: the list, with "Methods" one touch away; one recipe
-  with "Start", "Edit", "Copy" and "Delete"; and the registration in steps (story 5).
+- **Recipes**, **Recipe** and **Edit recipe**: the list, with "Methods" one touch away and "Find"
+  when it is long; one recipe with "Start", "Edit", "Copy" and "Delete"; and the registration in
+  steps (story 5).
 - **Methods** and **Edit method**, reached from "Recipes": name, kind, when the time starts, what
   still falls, illustration.
 - **Vessels** and **Edit vessel**: name and "Save weight" from the scale, or typed (FR-049).
@@ -121,6 +122,19 @@ brightness. Where the spec and the constitution say "the brew screen", they mean
 - A review of everything comes before "Save". Steps that do not add up to the total are shown there,
   with the difference.
 
+## Finding by name (principle V, "recognition over recall")
+
+Decided with the owner on 2026-12-21. It applies in two places.
+
+- **The rule**: a name is found when any word typed begins a word of the name. Capitals and accents
+  make no difference. The rule holds no word of any language (principle VIII).
+- **In registration**: at the name of a recipe, a method or a vessel, the ones that already exist
+  and are found by what was typed are listed under the field. One touch opens one of them. Nothing
+  is blocked: two items may have the same name.
+- **On "Recipes"**: a "Find" field above the list, only when there are more than 7 recipes. The
+  list narrows as the person types, the screen says how many were found, and when none is found it
+  says so, with the button to clear the field.
+
 ## Text and size
 
 - Text follows the phone's size and the app's own control, up to 300% together (FR-058).
@@ -154,6 +168,7 @@ In every language of the app and both themes:
 - Contrast of 7:1 for every text token; in the dark theme, text lighter than its background.
 - No colour, size or spacing outside the tokens.
 - No text missing in any language.
+- Where a name is typed: what already exists is listed, with and without accents and capitals.
 - A screenshot, compared with the approved one.
 - The automatic accessibility checks of R20.
 
