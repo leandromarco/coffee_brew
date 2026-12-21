@@ -54,6 +54,13 @@ sections named for the specification.
   brightness in the dark theme and at the device's brightness in the light theme, with the setting in
   both.
 
+### Session 2026-12-21
+
+- Q: How is a weight with a decimal spoken? → A: The target and the spoken numbers of a brew have no
+  decimals. A weight the person asks for or saves ("Listen", the final weight, a vessel, the drink) is
+  spoken with one decimal below 100 g ("eighteen point three grams") and without decimals from 100 g up.
+  The screen always shows the exact value.
+
 ## User Scenarios & Testing *(mandatory)*
 
 The **primary user** has low vision and uses very large text, dark mode and, at times, the phone's
@@ -240,7 +247,8 @@ the app's drink weight with the scale's reading minus the carafe's weight.
    "Save weight", **Then** the app shows the weight in a big number, speaks it, and keeps it with the name
    the person types or dictates.
 2. **Given** a 312.0 g carafe and the scale not tared, **When** the person places the carafe with the drink
-   and the scale reads 572.5 g, **Then** the app shows and says that the drink weighs 260.5 g.
+   and the scale reads 572.5 g, **Then** the app shows that the drink weighs 260.5 g and says "two hundred
+   and sixty-one grams".
 3. **Given** a recipe that names its vessel, **When** the brew ends and the person weighs the drink,
    **Then** the app uses that vessel without asking which.
 4. **Given** the scale tared with the vessel on it, by the app or by the scale's own button, **When** the
@@ -445,6 +453,8 @@ lost.
 - **FR-025**: At the end of every brew, the app MUST show and speak the final weight and time.
 - **FR-026**: A spoken number more than half a second late MUST be discarded.
 - **FR-027**: Brew phrases MUST sound natural, with each number said whole, and work without internet.
+  A weight the person asks for or saves MUST be spoken with one decimal below 100 g and without decimals
+  from 100 g up. The target and the spoken numbers of a brew have no decimals.
 - **FR-028**: The person MUST be able to choose the voice for each language and hear a sample first.
 
 **Languages**
@@ -596,7 +606,6 @@ lost.
 
 Choices made here because the documents did not say. They may change in clarification.
 
-- **Spoken numbers:** whole numbers ("thirty-six grams", "trinta e seis gramas"). Decimals stay on screen.
 - **English spoken words:** "stop", "switch" and "go" are suggestions, to be confirmed by a native speaker.
 - **Pace:** 25% off for 2 seconds is a starting point, to be tuned with real water.
 - **Weighing without a target** does not enter the history.
