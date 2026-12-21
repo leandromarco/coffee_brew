@@ -103,12 +103,13 @@ The engine tares by itself only here. At "Start" it tares by the person's touch 
 ## Trouble
 
 - **Vessel removed mid-step**: the negative weight is shown as it is. No alert and no end of step.
-- **No scale**: the time and the step carry on. Alerts that need the weight wait. When the scale is
-  back and its weight is not below the last one by more than 2 g, the brew continues.
+- **No scale**: the engine says so (`NoScale`). The time and the step carry on. Alerts that need the
+  weight wait. When the scale is back and its weight is not below the last one by more than 2 g,
+  the engine says so (`ScaleBack`) and the brew continues.
 - **Scale back at zero after a drop**, while the last weight was above 5 g: the engine suspends the
-  target alerts and says so. The person chooses "Continue from 104.0 g", and the app adds that
-  weight from then on, or "End". A scale that goes to zero without a drop has tared: see the tare
-  ledger.
+  target alerts and says so (`ScaleZeroed`). The person chooses "Continue from 104.0 g", and the
+  app adds that weight from then on, or "End". A scale that goes to zero without a drop has tared:
+  see the tare ledger.
 - **Target already passed**: "stop" at once, and the screen says by how much.
 - **Storage full**: the brew carries on, and the screen says it will not be saved.
 

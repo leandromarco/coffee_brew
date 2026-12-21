@@ -447,11 +447,11 @@ the alert and the final weight.
   only on the device (FR-053). With the storage full, the brew carries on and the screen says it will not be
   saved. With tests, including that no address is ever kept in a brew.
 - [ ] T072 [US2] Turn what the engine reports into sound requests in `shared/…/core/alert/Announcer.kt`:
-  `Go`, `Stop`, `NoScale`, `Tared` when the person touches "Tare", and the final weight and time at the end
-  of every brew (FR-025). When the app tares, what is heard is `Go`, and the screen shows that it tared; in
-  espresso there is no `Go` (R10). `Stop` may come with vibration, in `androidApp/…/platform/Vibration.kt`,
-  when the person turns it on (FR-019). With tests, including that a tare by the engine is heard as `Go`
-  alone and one by the person's touch as `Tared`.
+  `Go`, `Stop`, `NoScale`, `ScaleBack`, `Tared` when the person touches "Tare", and the final weight and
+  time at the end of every brew (FR-025). When the app tares, what is heard is `Go`, and the screen shows
+  that it tared; in espresso there is no `Go` (R10). `Stop` may come with vibration, in
+  `androidApp/…/platform/Vibration.kt`, when the person turns it on (FR-019). With tests, including that a
+  tare by the engine is heard as `Go` alone and one by the person's touch as `Tared`.
 - [ ] T073 [US2] Run the brew in a foreground service: `androidApp/…/brew/BrewService.kt` and
   `androidApp/…/brew/BrewController.kt` (R15). It starts at "Start", while the app is visible, and owns the
   scale, the clock, the engine and the sound. The screen only shows what the service holds, so rotating the
@@ -513,14 +513,15 @@ the alert and the final weight.
 - [ ] T084 [US3] Give the announcer its two modes in `shared/…/core/alert/Announcer.kt`, as
   alerts-and-voice.md "Two modes" and "Spoken numbers and flow": spoken mode, with short phrases and no
   beeps (FR-020); sensor mode, with beeps, a sound of its own for each of "switch", "go", "slower" and
-  "faster", and no words during the brew (FR-021); the final weight and time spoken in both; a mode switched
-  mid-brew used by the very next request (SC-018) and remembered (FR-022); and spoken numbers and the flow,
-  both off by default (FR-023, FR-024). With tests for story 3, scenarios 4, 5 and 6, for a pour too fast
-  for both phrases, and that the target and the spoken numbers never use `GramsTenths`.
+  "faster", no words for the brew's alerts, and each notice of trouble as the attention sound and then its
+  words (FR-021); the final weight and time spoken in both; a mode switched mid-brew used by the very next
+  request (SC-018) and remembered (FR-022); and spoken numbers and the flow, both off by default (FR-023,
+  FR-024). With tests for story 3, scenarios 4, 5 and 6, for a pour too fast for both phrases, for each
+  notice of trouble in sensor mode, and that the target and the spoken numbers never use `GramsTenths`.
 - [ ] T085 [US3] Generate the sensor sounds in `androidApp/…/audio/Tones.kt`: five short sounds, unlike each
   other in rhythm and pitch, with no sample from elsewhere. Before "Start", `androidApp/…/audio/Preload.kt`
-  keeps decoded the five brew words, `NoScale`, every target of the brew and the spoken numbers the settings
-  will need, as alerts-and-voice.md "Before the brew". With tests.
+  keeps decoded the five brew words, the four notices of trouble, every target of the brew and the spoken
+  numbers the settings will need, as alerts-and-voice.md "Before the brew". With tests.
 - [ ] T086 [US3] Choose the voice in `androidApp/…/audio/VoiceChooser.kt`: for each language, a voice pack
   or the phone's voice, with a sample first (FR-028). When the pack lacks a phrase or cannot be read, the
   phone's voice is used and the person is told before the brew; with no voice at all, the app suggests
@@ -639,9 +640,9 @@ starting.
 - [ ] T106 [US4] Handle trouble mid-brew in `shared/…/core/brew/Trouble.kt`, as brew-engine.md "Trouble": a
   vessel removed shows the negative weight, with no alert and no end of step; with no scale, the time and
   the step carry on, and the brew continues when the scale is back (story 4, scenario 8); a scale back at
-  zero after a drop suspends the target alerts until the person chooses "Continue from…" or "End"; and a
-  scale that tares by itself is followed as a tare, never as trouble (R26). With tests for every item, and
-  the edge cases "Vessel removed" and "A scale that comes back zeroed".
+  zero after a drop is said as `ScaleZeroed` and suspends the target alerts until the person chooses
+  "Continue from…" or "End"; and a scale that tares by itself is followed as a tare, never as trouble (R26).
+  With tests for every item, and the edge cases "Vessel removed" and "A scale that comes back zeroed".
 - [ ] T107 [US4] Make a brew survive the app being closed: `db/BrewInProgress.sq` and
   `shared/…/data/BrewInProgressStore.kt` (data-model.md → `BrewInProgress.brewId`,
   `BrewInProgress.methodSnapshot`, `BrewInProgress.recipeSnapshot`, `BrewInProgress.vesselSnapshot`,
@@ -922,8 +923,6 @@ for every task" says.
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
 - A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
 - **Open with the owner, from `/speckit-analyze` on 2026-12-21.** Each is decided before the task named:
-  - How trouble sounds in sensor mode, which uses no words (`NotTared`, `ScaleBack`), and the phrase for a
-    scale that comes back at zero, in both modes: before T020.
   - The list of every permission the app declares, approved once: before T030.
   - Where "recognition over recall" of principle V applies: before T097.
   - The application identifier, since changing it later erases what is on the phone: before T006.

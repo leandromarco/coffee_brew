@@ -68,6 +68,10 @@ sections named for the specification.
 - Q: Does the app tare at "Start"? → A: Only when the scale is not at zero. Some scales, such as the Lunar,
   already tare by themselves for espresso, and the app then follows the scale. In espresso there is no
   "go", and the time is the scale's own when the scale counts it.
+- Q: How does trouble sound in sensor mode, which uses no words? → A: A sound that calls for attention,
+  then the notice in words. Trouble is rare and asks the person to act, so a code of sounds would be hard
+  to remember. The brew's alerts stay without words. A scale that comes back at zero is said as "scale
+  zeroed", in both modes.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -452,9 +456,10 @@ lost.
 - **FR-020**: In spoken mode, the app MUST use only short phrases ("stop", "switch", "go", "slower",
   "faster", numbers, and their Portuguese equivalents) and no beeps.
 - **FR-021**: In sensor mode, the beeps MUST speed up as the weight approaches the target and become a
-  continuous tone at the alert moment. Sensor mode uses no words: "switch", "go", "slower" and
-  "faster" each have their own sound, distinct from the others, which the person can listen to in the
-  settings. The screen shows the matching word.
+  continuous tone at the alert moment. Sensor mode uses no words for the brew's alerts: "switch", "go",
+  "slower" and "faster" each have their own sound, distinct from the others, which the person can listen
+  to in the settings. The screen shows the matching word. A notice of trouble is the exception: it is
+  spoken in words, after a sound that calls for attention.
 - **FR-022**: The app MUST remember the last mode used. On first use, it starts in spoken mode.
 - **FR-023**: Speaking the flow MUST come turned off. Whoever turns it on chooses between once per pour and
   repeating, with an adjustable interval.

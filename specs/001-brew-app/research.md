@@ -179,6 +179,8 @@ owner's ear and eye.
   "stop" is said, on time (story 3, scenario 2).
 - **Sensor mode**: the beeps follow the grams left to the alert point, not the seconds. With the
   kettle held still they keep their rhythm, as a parking sensor does with the car stopped.
+- **Trouble in sensor mode** (decided with the owner on 2026-12-21): a sound that calls for
+  attention, then the notice in words. The brew's alerts stay without words.
 - **Rules and tests**: [calculations.md](contracts/calculations.md) and
   [alerts-and-voice.md](contracts/alerts-and-voice.md).
 
