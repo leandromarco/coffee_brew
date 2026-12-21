@@ -14,4 +14,31 @@ A phase is added here at its end, after the commit review in `prompts/review-com
 anything is pushed. Each entry gives the short hash and what the commit teaches. They are written as
 lists, not tables, so they read well with a magnifier and a screen reader.
 
-No phase has been added yet.
+## Before the code: the documents
+
+Read these first. They say what the app is, for whom, and how it will be built. No code exists yet.
+
+**Tools and rules**
+
+- `ed00eab` Spec Kit is set up: the commands that lead from the constitution to the tasks.
+- `f5d826f` The working rules in `CLAUDE.md`, the commit review and this guide.
+
+**What the app is**
+
+- `490a257` The owner's original notes, in Portuguese, kept as written.
+- `301a789` The references: what the notes got wrong, the research on other scale brands, and the owner's
+  decisions.
+- `1743ab4` The constitution: the ten principles every later decision is checked against.
+- `9c5b8bd` The specification: nine stories, 66 requirements and 19 goals, with no technology in it.
+- `8cb6f71` A clarification that came after the plan had started: decimals in speech. It shows how an
+  answer enters the spec.
+
+**How it will be built**
+
+- `6537af5` The plan, the research with a reason for each decision, the data model and the contracts. Each
+  contract ends with the tests it requires.
+- `4c7a03a` A decision taken after the plan: what is heard when the app tares by itself. The same answer is
+  written in the spec, the research and two contracts, so none of them contradicts another.
+- `57e0597` The build machine changes. It shows which documents a fact like this touches.
+- `2fd33ac` The tasks: 146 steps in 11 phases, with the proofs on the real phone first and the accessibility
+  tests inside each feature.
