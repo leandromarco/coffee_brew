@@ -62,3 +62,9 @@ changes nothing by itself. These commits are what came out of it, one decision i
   list says what a proof on the phone still has to confirm.
 - `1a7d1c7` A principle that had no place where it applied gets two, each with its test.
 - `7235e50` The application identifier, chosen before the first build because it cannot change later.
+
+**What waits for later**
+
+- `24b0390` A document of new ideas arrives after the plan is closed: commands by voice and local AI. Each
+  idea gets a place, in this feature, in the next one or in a second version, and what was already
+  approved does not move. The commit also names the phones of the tests and what each one is for.
