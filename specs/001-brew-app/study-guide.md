@@ -68,3 +68,6 @@ changes nothing by itself. These commits are what came out of it, one decision i
 - `24b0390` A document of new ideas arrives after the plan is closed: commands by voice and local AI. Each
   idea gets a place, in this feature, in the next one or in a second version, and what was already
   approved does not move. The commit also names the phones of the tests and what each one is for.
+- `f332ac8` The build machine and its tools change before any code exists. It shows the rule for versions: a
+  version is pinned only with a written reason, and a reason that was only read second-hand is given to a
+  proof to confirm.
