@@ -8,8 +8,10 @@ and the project-skeleton task copies them into `CLAUDE.md`.
 
 ## Before starting
 
-- A full JDK 21 and Android's command-line tools, with `platform-tools`, the API 37 platform and
-  the build tools ([research.md](research.md), R4). No Android Studio and no emulator.
+- A JDK, 21 or newer, and Android's SDK with `platform-tools`, the API 37 platform and the build
+  tools ([research.md](research.md), R4). Android Studio brings both and is optional: the commands
+  below need only the terminal, with `JAVA_HOME` and `ANDROID_HOME` set as `docs/building.md` says.
+  No emulator.
 - The floor phone connected by USB, with USB debugging on ([research.md](research.md), R20). The
   owner's own phone is connected only for the proofs and the sessions that need it.
 - No account and no internet, after the first download of the dependencies.

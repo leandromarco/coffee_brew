@@ -79,10 +79,11 @@ P7). The proof pages live only in the debug build. They come before the visual s
 one who uses them, so they follow the frame of T006.
 
 - [ ] T001 🔒 On the build machine of R4, write its exact model, its system and what is already installed in
-  `docs/building.md`. Then install what is missing, after the owner's yes (R24): a full JDK 21 and Android's
-  command-line tools with `platform-tools`, the API 37 platform and the build tools. Write in the same file
-  how to repeat it, and the model and the Android version of each phone of the tests, read on the phone
-  itself (R20).
+  `docs/building.md`. Then set up what is missing, after the owner's yes (R24): in Android Studio, the owner
+  accepts the licences and installs the SDK with `platform-tools`, the API 37 platform and the build tools,
+  without the emulator. Write in the same file the version of Android Studio's JDK, how to point the
+  terminal to that JDK and to the SDK, how to repeat it all, with and without Android Studio, and the model
+  and the Android version of each phone of the tests, read on the phone itself (R20).
 - [ ] T002 [P] Create `specs/001-brew-app/proofs.md`: for each proof P1 to P7 of R23, the script, what
   counts as passing, the decisions it may change and the place for its measurements. Each proof's result is
   then written under R23 in research.md, in T017.
@@ -96,8 +97,8 @@ one who uses them, so they follow the frame of T006.
   `test/…/LicencesListTest.kt` fails when one is missing (R22).
 - [ ] T004 Run proof P7: build both modules and run their tests on the build machine, and add a Robolectric
   and Roborazzi smoke test in `test/…/SmokeScreenTest.kt`. Record in `specs/001-brew-app/proofs.md` the
-  times, the peak memory, the API level Robolectric simulates and whether the app consumes the JVM target of
-  `shared`. If it does not, apply the fallback of R2.
+  times, the peak memory, the API level Robolectric simulates, the JDK it needs at that level (R4) and
+  whether the app consumes the JVM target of `shared`. If it does not, apply the fallback of R2.
 - [ ] T005 [P] Copy the commands of quickstart.md into the "Commands" section of `CLAUDE.md`, and complete
   `docs/building.md` so that anyone can build and test from the repository alone (principle VIII).
 - [ ] T006 Create the debug-only shell for the proofs: `androidApp/src/debug/AndroidManifest.xml` and
@@ -156,8 +157,8 @@ one who uses them, so they follow the frame of T006.
   screen locked, the sound carries on and the notice shows. Result in `specs/001-brew-app/proofs.md` (R15,
   R27). If the sound stops, the owner is asked before the type "media playback" is tried.
 - [ ] T017 Write each proof's result under R23 in `specs/001-brew-app/research.md`, from the measurements in
-  `specs/001-brew-app/proofs.md`, and adjust R2, R4, R6, R8 to R10, R12 to R15 and R17, and the contracts
-  they touch. Take to the owner any decision that changed.
+  `specs/001-brew-app/proofs.md`, and adjust R2, R4, R6, R8 to R10, R12 to R15, R17 and R27, and the
+  contracts they touch. Take to the owner any decision that changed.
 
 **Checkpoint**: every proof has a written result, or is marked as waiting for a scale, a person or a tool.
 One that waits holds back only the tasks that depend on it: see "Dependencies".

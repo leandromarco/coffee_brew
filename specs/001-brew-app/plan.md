@@ -21,7 +21,8 @@ What depends on the real phone and the real scales is proven first, before the r
 
 ## Technical Context
 
-**Language/Version**: Kotlin 2.5, built with JDK 21. Python 3.12 for the voice and packet scripts.
+**Language/Version**: Kotlin 2.5, built with JDK 21 or newer (R4). The system's own Python 3 for the
+voice and packet scripts, with no version pinned.
 
 **Primary Dependencies**: Jetpack Compose with Material 3; AndroidX Activity, Lifecycle, Navigation
 and AppCompat; Kable (Bluetooth); SQLDelight; DataStore; kotlinx.coroutines and

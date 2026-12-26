@@ -70,8 +70,7 @@ owner's ear and eye.
 
 ## R3. Versions
 
-- **Decision**: minimum Android 12 (API 31). Target and compile API 37 (Android 17), the reference
-  phone's version.
+- **Decision**: minimum Android 12 (API 31). Target and compile API 37 (Android 17).
 - **Rationale**: from Android 12 on, finding and connecting to a scale needs one permission, "Nearby
   devices", declared as never used for location. Android 8 to 11 need the location permission and
   the phone's location switched on, which is hard to explain and slows the first use (SC-002).
@@ -90,24 +89,39 @@ owner's ear and eye.
 
 ## R4. Where and how the app is built
 
-- **Decision**: no Android Studio and no emulator. The build runs from the command line with the
-  Gradle wrapper, and the app is tested on the phone over USB.
+- **Decision**: no emulator. The build runs from the command line with the Gradle wrapper, and the
+  app is tested on the phone over USB.
+- **Android Studio** is used on the build machine (decided by the owner on 2026-12-26). It stays
+  optional for everyone else, because nothing in the build needs it.
 - **The build machine** (decided by the owner on 2026-12-21): the owner's Precision, with a
   12th-generation Intel Core i7, 64 GB of memory and an NVIDIA RTX A1000. The first task records its
   exact model, its system and what is already installed. The older computer, where these documents
   were written, has 7.7 GB of memory and a CPU without AVX2, and is not used to build.
-- **Needs installing** (owner's yes first, R24), unless the build machine already has it: a full
-  JDK 21 and Android's command-line tools with `platform-tools`, the API 37 platform and the build
-  tools. About 4 GB of disk with Gradle's caches, by estimate.
+- **Needs installing** (owner's yes first, R24), unless the build machine already has it: a JDK and
+  Android's SDK with `platform-tools`, the API 37 platform and the build tools. Android Studio
+  brings the JDK, and installs the SDK on its first run, when the owner accepts the licences.
+  Without Android Studio, a full JDK and Android's command-line tools do the same. About 4 GB of
+  disk with Gradle's caches, by estimate, not counting Android Studio.
+- **JDK**: 21 or newer, a minimum and not an exact version. The minimum comes from Robolectric,
+  whose notes for version 4.16 ask for JDK 21 to run tests at API 36; the Android plugin alone
+  needs 17. That note was read as quoted by others, so P7 confirms it. On the build machine the
+  JDK is the one that comes with Android Studio, which changes when Android Studio updates
+  itself. If a build ever breaks because of that, a JDK from the system is installed instead, and
+  the reason is written down.
+- **Python**: the system's own, for the voice and packet scripts. No version is pinned.
+- **Pinned on purpose**: Kotlin, Gradle, the Android plugin and the libraries, because they must
+  build together (R3). Anything else stays pinned only when strictly needed, with the reason
+  written down.
 - **Memory**: the build machine needs no special limit. `gradle.properties` still keeps modest
   values (starting point: 4 GB for Gradle), so that anyone can build on a smaller computer
   (principle VIII).
 - **Network**: only to download dependencies once. After that, tests run with `--offline`.
 - **To prove** (P7): that the empty project builds and its tests run on the build machine, with
-  Robolectric and Roborazzi, and how long they take.
-- **Alternatives considered**: Android Studio and the emulator (possible on the build machine, but
-  what matters most here, which is Bluetooth, delay, brightness and TalkBack, exists only on the
-  real phone; they can be added later if the owner wants); building in the cloud (possible later for
+  Robolectric and Roborazzi, how long they take, and which JDK Robolectric needs at the API level
+  of the tests.
+- **Alternatives considered**: the emulator (possible on the build machine, but what matters most
+  here, which is Bluetooth, delay, brightness and TalkBack, exists only on the real phone; it can
+  be added later if the owner wants); building in the cloud (possible later for
   releases, not needed to develop).
 
 ## R5. Bluetooth transport
@@ -467,7 +481,8 @@ device name, which often carries part of the address.
 
 ## R24. What needs the owner's yes or action
 
-- Installing the JDK and Android's command-line tools (R4), and anything for the voice script (R13).
+- Installing Android Studio, accepting its licences and installing the SDK (R4), and anything for
+  the voice script (R13).
 - Turning on USB debugging on the phones of the tests (R20).
 - Listening to the voices and choosing (P4); choosing the look on the comparison page (R17);
   approving each screen (FR-063).
