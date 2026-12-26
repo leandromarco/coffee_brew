@@ -10,7 +10,8 @@ and the project-skeleton task copies them into `CLAUDE.md`.
 
 - A full JDK 21 and Android's command-line tools, with `platform-tools`, the API 37 platform and
   the build tools ([research.md](research.md), R4). No Android Studio and no emulator.
-- The phone connected by USB, with USB debugging on.
+- The floor phone connected by USB, with USB debugging on ([research.md](research.md), R20). The
+  owner's own phone is connected only for the proofs and the sessions that need it.
 - No account and no internet, after the first download of the dependencies.
 - On a computer with little memory, look at `free -h` before a build, and stop the build daemons
   after it. The owner's build machine needs neither (R4).
@@ -78,6 +79,8 @@ Each one is done in English and in Portuguese, with real scales unless it says o
 - The proofs P1 to P7 of [research.md](research.md), R23, with their results recorded.
 - Every brand listed as supported has passed stories 1 to 4 on a real scale (SC-017).
 - The owner's low-vision test with real coffee, and every screen approved on their phone (SC-015).
+- One whole session on the floor phone: a brew from start to end, with the largest text and with
+  TalkBack (R20).
 - A person who uses a screen reader every day connects, registers a recipe and makes a coffee without
   help (SC-011).
 - The Portuguese voice heard blind by the owner, and the English one by a native speaker (SC-013).

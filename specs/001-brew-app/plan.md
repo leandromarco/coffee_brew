@@ -34,8 +34,9 @@ the copy ([backup-file.md](contracts/backup-file.md)).
 Compose's test rule and Roborazzi for the screens, on the computer; instrumented tests on the phone
 over USB. No emulator (R20).
 
-**Target Platform**: Android 12 (API 31) or newer; built for API 37. Reference phone: Motorola Edge
-60 Pro with Android 17. iPhone later, with the door kept open (R1, R3).
+**Target Platform**: Android 12 (API 31) or newer; built for API 37. Reference phone: the owner's
+Motorola Signature. Floor phone: a Moto G32, which shipped with Android 12 and runs the automatic
+tests on a phone (R20). iPhone later, with the door kept open (R1, R3).
 
 **Project Type**: mobile app, with a platform-independent rules module.
 

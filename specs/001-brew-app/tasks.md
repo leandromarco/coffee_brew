@@ -34,7 +34,8 @@ The code's namespace and the application identifier are both `app.idiccoffeebrew
 - `shared/…/` is `shared/src/commonMain/kotlin/app/idiccoffeebrew/`.
 - `androidApp/…/` is `androidApp/src/main/kotlin/app/idiccoffeebrew/`.
 - `test/…/` is `androidApp/src/test/kotlin/app/idiccoffeebrew/`: screen and unit tests, on the computer.
-- `androidTest/…/` is `androidApp/src/androidTest/kotlin/app/idiccoffeebrew/`: tests that run on the phone.
+- `androidTest/…/` is `androidApp/src/androidTest/kotlin/app/idiccoffeebrew/`: tests that run on a phone,
+  the floor phone of R20, which stays connected to the build machine.
 - `debug/…/` is `androidApp/src/debug/kotlin/app/idiccoffeebrew/`: pages that exist only in the debug build.
 - `db/` is `shared/src/commonMain/sqldelight/app/idiccoffeebrew/db/`.
 - `res/` is `androidApp/src/main/res/`.
@@ -80,7 +81,8 @@ one who uses them, so they follow the frame of T006.
 - [ ] T001 🔒 On the build machine of R4, write its exact model, its system and what is already installed in
   `docs/building.md`. Then install what is missing, after the owner's yes (R24): a full JDK 21 and Android's
   command-line tools with `platform-tools`, the API 37 platform and the build tools. Write in the same file
-  how to repeat it.
+  how to repeat it, and the model and the Android version of each phone of the tests, read on the phone
+  itself (R20).
 - [ ] T002 [P] Create `specs/001-brew-app/proofs.md`: for each proof P1 to P7 of R23, the script, what
   counts as passing, the decisions it may change and the place for its measurements. Each proof's result is
   then written under R23 in research.md, in T017.
@@ -132,7 +134,8 @@ one who uses them, so they follow the frame of T006.
   `specs/001-brew-app/proofs.md` the scale's delay for each family and the sound's delay for each output,
   which become the defaults of data-model.md → `ScaleProfile.scaleDelayMs` and `Settings.soundDelayMs`, and
   whether R9 and R12 stand. Without the microphone, the scale's delay stays a starting point, and the
-  reaction time absorbs the difference.
+  reaction time absorbs the difference. Measure the sound's delay on the floor phone too (R20): when the
+  two phones differ, the default is the reference phone's, and the difference is written down.
 - [ ] T012 🔒 Run proof P3 with `debug/…/proofs/BrightnessProofScreen.kt`: full brightness with the screen
   kept on, the previous brightness back on leaving, and what battery saver does. The owner looks at it in a
   dark and in a light page. Result in `specs/001-brew-app/proofs.md` (R17).
@@ -848,7 +851,9 @@ licences and the publication.
   coffee without help, recorded in `specs/001-brew-app/checklists/phone-sessions.md` (SC-011).
 - [ ] T144 🔒 Run the whole of `specs/001-brew-app/quickstart.md`, scenario 11 included, close the count of
   SC-009 begun in T112, and write `README.md`: what the app is, how to build it, how to test a scale of
-  another brand and how to add a language.
+  another brand and how to add a language. Hold one whole session on the floor phone as well, recorded in
+  `specs/001-brew-app/checklists/phone-sessions.md`: a brew from start to end, with the largest text and
+  with TalkBack (R20). A borrowed phone may check the app once, and the app is removed from it afterwards.
 - [ ] T145 🔒 Take the app's final name from the owner and set it in the texts,
   `androidApp/src/main/res/values/strings.xml` and its Portuguese pair (R24). Confirm with the owner that
   the application identifier in `androidApp/build.gradle.kts` stays `app.idiccoffeebrew`, since it cannot
@@ -932,8 +937,12 @@ for every task" says.
 ## Notes
 
 - A task marked 🔒 that waits for the owner does not stop the tasks that do not depend on it.
-- A phone session gathers what needs the owner at the phone, so each story asks for one sitting.
+- A phone session gathers what needs the owner at the phone, so each story asks for one sitting. It happens
+  on the owner's own phone, the reference of R20.
 - **Decided with the owner after `/speckit-analyze`, on 2026-12-21**, and recorded in the spec's
   clarifications and in research R2, R10, R26 and R27: taring at "Start" and espresso, with constitution
   1.1.1; trouble spoken in sensor mode; the list of permissions; where names are found; and the application
   identifier. Nothing from that analysis is left open.
+- **Decided with the owner on 2026-12-26**, and recorded in references.md: commands by voice, the interface
+  for a local AI engine and whole sentences during a brew belong to feature 002, and local AI to a second
+  version. No task of this list is added or removed for them.

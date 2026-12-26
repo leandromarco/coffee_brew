@@ -76,6 +76,15 @@ sections named for the specification.
   a recipe, a method or a vessel is typed, the ones that already exist with a word in common are shown.
   And the list of recipes has a "Find" field once it has more than 7 recipes.
 
+### Session 2026-12-26
+
+- Q: Do commands by voice enter this version? → A: No. They are the next feature, 002: optional, and off
+  until the person turns them on. This feature stays without the microphone.
+- Q: Does this feature bring an interface for a local AI engine? → A: No. It is born with 002. Local AI on
+  the phone belongs to a second version, and no essential feature may depend on it.
+- Q: Does the app speak whole sentences during a brew, such as "pour up to 50 grams"? → A: Not in this
+  feature, which keeps short words. Whole sentences are judged in 002.
+
 ## User Scenarios & Testing *(mandatory)*
 
 The **primary user** has low vision and uses very large text, dark mode and, at times, the phone's
@@ -643,7 +652,9 @@ Choices made here because the documents did not say. They may change in clarific
 
 ### Out of scope for this version
 
-- Recipe entry and commands by voice.
+- Recipe entry and commands by voice. The commands are the next feature, 002.
+- Whole sentences spoken during a brew: judged in 002.
+- Local AI on the phone, for requests in free language: a second version, and never essential.
 - Only the numbers brighter than the rest of the screen.
 - Weighing minerals, with targets below 1 g.
 - Use by assistants, through a server of its own.

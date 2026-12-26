@@ -265,7 +265,8 @@ They prevail over the original notes wherever the two disagree.
 5. **Pearl:** it is the 2021 model. The app should work with every Acaia scale it can, old and new.
 6. **Phone:** Motorola Edge 60 Pro with Android 17, the reference device for tests. The app should also
    serve other models, with different screens and versions. HDR is an extra; without it, full brightness
-   applies. The minimum Android version is for the plan.
+   applies. The minimum Android version is for the plan. *Changed on 2026-12-26: the phones are in the
+   decisions of that day.*
 7. **Licence:** GPL-3.0, with a written exception for app stores. The goal is to help the visually
    impaired community, and this way distributed modified versions stay free. For the exception to hold,
    the app's code must be ours: nothing copied or translated from pyacaia or Beanconqueror.
@@ -291,6 +292,46 @@ They prevail over the original notes wherever the two disagree.
     The app can guide the measurement by voice, including zeroing with distilled water and letting the
     sample cool. From the first version on, each brew keeps the dose, water, target and drink weight, so
     the second version can compute past brews too.
+
+## Decisions of 2026-12-26
+
+They come from the owner's document "Coffee Brew: voz e IA local (V2)", of 2026-12-25, compared with the
+specification. The document is the owner's own and is not kept in this repository.
+
+1. **Commands by voice** are the next feature, 002, after 001. A short, closed list, such as "start",
+   "tare" and "repeat". They are optional and stay off until the person turns them on, and every command
+   has its touch. 001 stays without the microphone.
+2. **The interface for a local AI engine** is born with 002, where the closed list of commands is its
+   first implementation, the one without AI. In 001 nothing would call it. What 001 already gives a
+   later engine: the rules apart from the screens, and one entry for each action.
+3. **Whole sentences during a brew**, such as "pour up to 50 grams", stay out of 001, which keeps short
+   words and recorded clips. They are judged in 002, as a choice for whoever wants more words.
+4. **A second version** brings:
+   - the camera as a weight source, for a scale without Bluetooth. It is what the owner asks of that
+     version, and it was already in the list of 2026-12-20;
+   - local AI on the phone, for requests in free language. No essential feature may depend on it. The
+     document's order of engines is: one tuned for the phone's own chip, Gemini Nano, a generic model
+     shipped by the app, and none.
+5. **Proprietary parts:** Gemini Nano and Google's ML Kit only enter as an extra the person turns on, as
+   the constitution says, and stay out of a build for F-Droid. For commands by voice, 002 looks first for
+   a recogniser with a free licence.
+6. **Phones for the tests.** Each one's Android version is read on the phone itself.
+   - **Motorola Signature:** the owner's own phone from the end of December 2026, and the reference.
+     What depends on the owner's eyes and ears is done on it.
+   - **Moto G32:** the floor, a weaker phone that shipped with Android 12. It stays connected to the build
+     machine for the automatic tests on a phone, repeats the delay proof, and has one whole session
+     before publication.
+   - **A borrowed Motorola Edge 60 Pro:** one check before publication, at most. No task depends on it.
+7. **Android 11:** the minimum stays Android 12. Whether to support Android 11 too is an investigation
+   for the research of 002, since most of it is about voice, and it blocks nothing. It answers:
+   - which share of the active phones in Brazil still runs Android 11;
+   - whether the system's own speech recogniser understands Portuguese without the internet on a phone
+     with Android 11, and with a grinder and a machine running. A Moto G 5G of 2020 is at hand for it;
+   - which libraries of the app need Android 12, and whether they can be set apart without two versions
+     of the app;
+   - how much more code and how many more tests a second path for voice costs.
+8. **Already answered** among the document's open questions: when the microphone listens (only after the
+   person chooses it, and the screen shows it: principle VI), and which methods come ready (FR-038).
 
 ## Before the repository goes public
 

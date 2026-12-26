@@ -400,6 +400,13 @@ owner's ear and eye.
   phone, in the instrumented tests.
 - **On the phone**, over USB: Bluetooth with each scale at hand, the delay goals, brightness, the
   brew under another app, and the checks above.
+- **Which phones** (decided with the owner on 2026-12-26):
+  - The reference is the owner's own phone, a Motorola Signature. What depends on the owner's eyes
+    and ears is done on it: the proofs, the phone sessions and each screen's approval.
+  - The floor is a Moto G32, a weaker phone that shipped with Android 12. It stays connected to the
+    build machine and runs the instrumented tests, repeats proof P2, and has one whole session
+    before publication.
+  - A borrowed phone may check the app once before publication. No task depends on it.
 - **Screen reader**: simulated in the tests through the semantics tree. The real one only on the
   phone. Never Orca on the desktop.
 - **Manual**: the owner's low-vision test with real coffee, each screen's approval, and, before
@@ -441,8 +448,9 @@ decisions named.
   silent when the weight is stable; see whether the 0.01 g mode comes through. May change R6, R8 and
   R10.
 - **P2. Delay.** From the scale to the screen and to the sound, through the speaker, wired earphones
-  and Bluetooth earphones, and the scale's own delay, from the weight landing to its packet. May
-  change R9 and R12.
+  and Bluetooth earphones, and the scale's own delay, from the weight landing to its packet. The
+  sound's delay is measured on the reference phone and on the floor phone (R20). May change R9 and
+  R12.
 - **P3. Brightness.** Full brightness on the brew screen, restored on leaving, with the screen kept
   on. May change R17.
 - **P4. Voices.** Three or four candidates per language, ten phrases each, heard blind; the licence of
@@ -460,7 +468,7 @@ device name, which often carries part of the address.
 ## R24. What needs the owner's yes or action
 
 - Installing the JDK and Android's command-line tools (R4), and anything for the voice script (R13).
-- Turning on USB debugging on the phone.
+- Turning on USB debugging on the phones of the tests (R20).
 - Listening to the voices and choosing (P4); choosing the look on the comparison page (R17);
   approving each screen (FR-063).
 - Confirming the model of the Black Mirror.
